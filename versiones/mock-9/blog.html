@@ -19,8 +19,8 @@
     <link rel="stylesheet" href="header.css" />
     <link rel="stylesheet" href="blog.css" />
     <script>document.documentElement.classList.add("js");</script>
-  <style data-lk-theme>
-*, *::before, *::after { font-family: "Courier New", Courier, Menlo, monospace !important; }
+  <link data-lk-theme rel="stylesheet" href="../../_fonts/courier-prime.css"><style data-lk-theme>
+*, *::before, *::after { font-family: "Courier Prime", "Courier New", Courier, Menlo, monospace !important; }
 .wme-font, label[for="title-font"], label[for="text-font"], #title-font, #text-font { display: none !important; }
 </style><script data-lk-theme>
 (() => {
@@ -28,7 +28,7 @@
   Object.defineProperty(CanvasRenderingContext2D.prototype, "font", {
     ...native,
     set(value) {
-      native.set.call(this, String(value).replace(/(d(?:px|pt|em|rem))(/S+)?s.*$/, '$1$2 "Courier New", Courier, Menlo, monospace'));
+      native.set.call(this, String(value).replace(/(d(?:px|pt|em|rem))(/S+)?s.*$/, '$1$2 "Courier Prime", "Courier New", Courier, Menlo, monospace'));
     },
   });
 })();
