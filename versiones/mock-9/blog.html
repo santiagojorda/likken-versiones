@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blog — LIKKEN</title>
+    <link rel="icon" type="image/svg+xml" href="media/isotipo-accent.svg" />
+    <meta name="description" content="Notas de entrenamiento, viajes y comunidad para quienes habitan la roca." />
+    <meta property="og:title" content="Blog — LIKKEN" />
+    <meta property="og:description" content="Notas de entrenamiento, viajes y comunidad para quienes habitan la roca." />
+    <meta property="og:image" content="media/canyon-1600.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@300;400;500;700;800&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="header.css" />
+    <link rel="stylesheet" href="blog.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  <style data-lk-theme>
+*, *::before, *::after { font-family: "Courier New", Courier, Menlo, monospace !important; }
+.wme-font, label[for="title-font"], label[for="text-font"], #title-font, #text-font { display: none !important; }
+</style><script data-lk-theme>
+(() => {
+  const native = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "font");
+  Object.defineProperty(CanvasRenderingContext2D.prototype, "font", {
+    ...native,
+    set(value) {
+      native.set.call(this, String(value).replace(/(d(?:px|pt|em|rem))(/S+)?s.*$/, '$1$2 "Courier New", Courier, Menlo, monospace'));
+    },
+  });
+})();
+</script></head>
+  <body class="has-fixed-header">
+    <header class="site-header is-shown">
+      <div class="site-header-row">
+        <a class="site-header-logo" href="index.html" aria-label="LIKKEN, ir al inicio">
+          <img class="logotipo" src="media/logotipo-ink.svg" alt="" width="2467" height="716" />
+        </a>
+        <nav class="site-header-nav" aria-label="Principal">
+          <a href="index.html">Inicio</a>
+          <a href="blog.html" aria-current="page">Blog</a>
+        </nav>
+        <a class="site-header-cta" href="index.html#planes">Sumate</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="blog-hero reveal">
+        <h1 class="big-title">Blog</h1>
+        <p>Entrenamiento, viajes y comunidad. Notas para escalar con tiempo, en vínculo y habitando la roca.</p>
+      </section>
+
+      <div class="filters" role="group" aria-label="Filtrar por categoría" id="filters"></div>
+      <ul class="post-grid" id="post-grid"></ul>
+      <p class="empty" id="empty" hidden>Todavía no hay notas en esta categoría.</p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p class="footer-brand"><img class="logotipo" src="media/logotipo-paper.svg" alt="LIKKEN" width="2467" height="716" /><span>Habitar la roca</span></p>
+        <nav class="footer-nav" aria-label="Pie de página">
+          <a href="index.html#nosotros">Nosotros</a>
+          <a href="index.html#planes">Planes</a>
+          <a href="index.html#contacto">Contacto</a>
+          <a href="blog.html">Blog</a>
+          <a href="https://www.instagram.com/likken.climb" rel="noopener noreferrer">@likken.climb</a>
+        </nav>
+        <p class="footer-note">© 2026 LIKKEN</p>
+      </div>
+    </footer>
+
+    <script src="posts.js"></script>
+    <script>
+      const ALL_CATEGORIES = "Todas";
+      const CARD_THEMES = ["", "theme-lichen", "", "theme-ink"];
+      const DOT_COUNT = 5;
+
+      const grid = document.getElementById("post-grid");
+      const filters = document.getElementById("filters");
+      const empty = document.getElementById("empty");
+      const posts = window.LIKKEN_POSTS;
+
+      function cardMarkup(post, index) {
+        const theme = CARD_THEMES[index % CARD_THEMES.length];
+        const dots = "<span></span>".repeat(DOT_COUNT);
+        return `<li class="reveal">
+          <a class="ig-card ${theme}" href="post.html?slug=${post.slug}">
+            <img src="${post.cover}-800.webp" alt="" loading="${index < 3 ? "eager" : "lazy"}" width="800" height="600" />
+            <div class="ig-card-body">
+              <p class="kicker">${post.category}</p>
+              <h2 class="big-title">${post.title}</h2>
+              <p class="ig-card-foot">${post.readingMinutes} min de lectura<span class="dots" aria-hidden="true">${dots}</span></p>
+            </div>
+          </a>
+        </li>`;
+      }
+
+      function render(category) {
+        const visible = category === ALL_CATEGORIES ? posts : posts.filter((post) => post.category === category);
+        grid.innerHTML = visible.map(cardMarkup).join("");
+        empty.hidden = visible.length > 0;
+        filters.querySelectorAll(".chip").forEach((chip) => {
+          chip.setAttribute("aria-pressed", String(chip.textContent === category));
+        });
+      }
+
+      const categories = [ALL_CATEGORIES, ...new Set(posts.map((post) => post.category))];
+      filters.innerHTML = categories
+        .map((category) => `<button class="chip" type="button" aria-pressed="false">${category}</button>`)
+        .join("");
+      filters.addEventListener("click", (event) => {
+        const chip = event.target.closest(".chip");
+        if (chip) render(chip.textContent);
+      });
+
+      render(ALL_CATEGORIES);
+    </script>
+    <script src="site.js"></script>
+    <script
+      src="vendor/web-mock-editor-2.6.0.js"
+      data-page="likken-mock-9-blog"
+      data-exclude=".logotipo"
+    ></script>
+  </body>
+</html>

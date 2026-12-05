@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blog — LIKKEN</title>
+    <link rel="icon" type="image/svg+xml" href="media/isotipo-accent.svg" />
+    <meta name="description" content="Historias, aprendizajes y procesos reales de la escalada." />
+    <meta property="og:title" content="Blog — LIKKEN" />
+    <meta property="og:description" content="Historias, aprendizajes y procesos reales de la escalada." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@300;400;700&family=Roboto+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  <style data-lk-theme>
+*, *::before, *::after { font-family: "Courier New", Courier, Menlo, monospace !important; }
+.wme-font, label[for="title-font"], label[for="text-font"], #title-font, #text-font { display: none !important; }
+</style><script data-lk-theme>
+(() => {
+  const native = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "font");
+  Object.defineProperty(CanvasRenderingContext2D.prototype, "font", {
+    ...native,
+    set(value) {
+      native.set.call(this, String(value).replace(/(d(?:px|pt|em|rem))(/S+)?s.*$/, '$1$2 "Courier New", Courier, Menlo, monospace'));
+    },
+  });
+})();
+</script></head>
+  <body>
+    <p class="announcement">Muy pronto · Salidas, clínicas y programas 2026</p>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="index.html" aria-label="LIKKEN, ir al inicio"><img class="logotipo" src="media/logotipo-ink.svg" alt="LIKKEN" width="2467" height="716" /></a>
+        <nav class="header-nav" aria-label="Principal">
+          <ul class="nav">
+            <li><a href="entrenamiento.html">Entrenamiento</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="blog.html" aria-current="page">Blog</a></li>
+          </ul>
+        </nav>
+        <a class="header-social" href="https://www.instagram.com/likken.climb/" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <img class="media-fill" src="media/forest-sun-800.webp" srcset="media/forest-sun-800.webp 800w, media/forest-sun-1600.webp 1600w" sizes="100vw" alt="Bosque con sol entre los árboles y roca de fondo" fetchpriority="high" />
+        <div class="shade"></div>
+        <div class="wrap">
+          <p class="eyebrow">Historias · Aprendizajes · Procesos</p>
+          <h1>Bl<span>og</span></h1>
+          <p class="lead">Contamos procesos reales, con sus frustraciones, aprendizajes y momentos de contemplación.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="notas-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="notas-title">Últimas notas</h2>
+            <p class="eyebrow">Notas de ejemplo</p>
+          </div>
+
+          <a class="post-featured" href="#notas-title">
+            <div class="post-art">
+              <img class="media-fill" src="media/canyon-800.webp" srcset="media/canyon-800.webp 800w, media/canyon-1600.webp 1600w" sizes="(min-width: 48rem) 60vw, 100vw" alt="Paredes de roca en un cañón" loading="lazy" decoding="async" />
+            </div>
+            <div>
+              <p class="post-meta">Reflexión · 00 mes 2026</p>
+              <h3 class="post-title">Aprender a leer la roca</h3>
+              <p>Cada grieta, textura y líquen cuenta una historia construida a lo largo de miles de años.</p>
+            </div>
+          </a>
+
+          <ul class="posts">
+            <li>
+              <a class="post" href="#notas-title">
+                <div class="post-art">
+                  <img class="media-fill" src="media/cave-boulder-800.webp" srcset="media/cave-boulder-800.webp 800w, media/cave-boulder-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Boulder en una cueva con crashpads" loading="lazy" decoding="async" />
+                </div>
+                <p class="post-meta">Entrenamiento · 00 mes 2026</p>
+                <h3>Entrenar también es jugar</h3>
+                <p>Un movimiento que se practica durante meses y el placer de volver a intentarlo.</p>
+              </a>
+            </li>
+            <li>
+              <a class="post" href="#notas-title">
+                <div class="post-art">
+                  <img class="media-fill" src="media/sunset-rocks-800.webp" srcset="media/sunset-rocks-800.webp 800w, media/sunset-rocks-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Atardecer sobre agujas de roca" loading="lazy" decoding="async" />
+                </div>
+                <p class="post-meta">Proceso · 00 mes 2026</p>
+                <h3>Descansar también es entrenar</h3>
+                <p>Lesiones, prevención y la paciencia que casi nadie muestra.</p>
+              </a>
+            </li>
+            <li>
+              <a class="post" href="#notas-title">
+                <div class="post-art">
+                  <img class="media-fill" src="media/road-800.webp" srcset="media/road-800.webp 800w, media/road-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Ruta hacia la montaña" loading="lazy" decoding="async" />
+                </div>
+                <p class="post-meta">Viajes · 00 mes 2026</p>
+                <h3>Cientos de kilómetros para un solo intento</h3>
+                <p>Viajar no es consumir lugares, sino habitarlos.</p>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section newsletter" id="contacto" aria-labelledby="contacto-title">
+        <div class="wrap newsletter-inner">
+          <div>
+            <h2 id="contacto-title">Queremos ayudarte a construir el camino</h2>
+            <p>
+              No importa cuál sea tu búsqueda. Dejanos tu correo y te contamos
+              las próximas salidas, clínicas y programas.
+            </p>
+          </div>
+          <form class="form" action="#" method="post">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required />
+            <button class="button button--dark" type="submit">Suscribirme</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="logo" href="index.html"><img class="logotipo" src="media/logotipo-paper.svg" alt="LIKKEN" width="2467" height="716" /></a>
+            <p class="footer-tagline">
+              Habitar la roca. Entrenamiento, viajes y comunidad de escalada.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Explorar</h3>
+            <ul>
+              <li><a href="entrenamiento.html">Entrenamiento</a></li>
+              <li><a href="shop.html">Shop</a></li>
+              <li><a href="blog.html">Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Seguinos</h3>
+            <ul>
+              <li><a href="https://www.instagram.com/likken.climb/" rel="noopener noreferrer">Instagram</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Legal</h3>
+            <ul>
+              <li><a href="index.html">Privacidad</a></li>
+              <li><a href="index.html">Términos</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="footer-note">© 2026 LIKKEN. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+    <script
+      src="vendor/web-mock-editor-2.5.1.js"
+      data-page="likken-mock-2"
+      data-exclude=".logo, .logotipo, .header-icons, .footer-brand, .whatsapp"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plantillas de Instagram — LIKKEN</title>
+    <link rel="icon" type="image/svg+xml" href="media/isotipo-accent.svg" />
+    <meta name="description" content="Armador de carruseles de Instagram con la identidad de LIKKEN." />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@300;400;500;700;800&family=Roboto+Mono:wght@300;400;500;700&family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="header.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <style>
+      .builder-header {
+        padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+      }
+
+      .builder-header .eyebrow {
+        margin-bottom: 0.75rem;
+      }
+
+      .builder-header h1 {
+        font-size: clamp(2.8rem, 8vw, 5.5rem);
+        line-height: 0.95;
+        letter-spacing: var(--title-tracking);
+      }
+
+      .builder-sub {
+        max-width: 38rem;
+        margin-top: 1rem;
+        color: var(--ink-muted);
+        font-size: 1.1rem;
+        line-height: 1.5;
+      }
+
+      .builder {
+        display: grid;
+        gap: 1.5rem;
+        padding-bottom: 4rem;
+      }
+
+      .controls {
+        display: grid;
+        gap: 1rem;
+        align-content: start;
+        min-width: 0;
+      }
+
+      .controls label,
+      .controls legend {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .controls input[type="text"],
+      .controls textarea,
+      .controls select {
+        width: 100%;
+        padding: 0.55rem 0.7rem;
+        border: 1px solid var(--line);
+        border-radius: 0.4rem;
+        background: var(--white);
+        color: var(--ink);
+        font: 400 1rem var(--font-sans);
+      }
+
+      .controls textarea {
+        resize: vertical;
+      }
+
+      .controls input[type="range"] {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+
+      .controls input[type="file"] {
+        width: 100%;
+        font-size: 0.8rem;
+      }
+
+      .controls fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      .group {
+        display: grid;
+        gap: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--line);
+      }
+
+      .group-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.25rem;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+
+      .row > * {
+        min-width: 0;
+      }
+
+      .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      .options label {
+        margin: 0;
+      }
+
+      .options input {
+        position: absolute;
+        opacity: 0;
+      }
+
+      .options span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.4rem 0.75rem;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        font: 500 0.85rem var(--font-sans);
+        text-transform: none;
+        letter-spacing: 0;
+        cursor: pointer;
+      }
+
+      .options input:checked + span {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .options input:focus-visible + span {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .swatch {
+        width: 0.9rem;
+        height: 0.9rem;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+      }
+
+      .check {
+        display: flex !important;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .hint {
+        font-size: 0.85rem;
+        color: var(--ink-muted);
+      }
+
+      .link-button {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 500;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+
+      .downloads {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+      }
+
+      .download {
+        padding: 0.85rem 1rem;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        background: var(--white);
+        color: var(--ink);
+        font: 800 0.95rem var(--font-display);
+        cursor: pointer;
+      }
+
+      .download--primary {
+        border-color: var(--accent);
+        background: var(--accent);
+      }
+
+      .status {
+        min-height: 1.5em;
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+      }
+
+      .notice {
+        padding: 0.85rem 1rem;
+        border-left: 3px solid var(--accent);
+        background: var(--bone);
+        font-size: 0.9rem;
+      }
+
+      .stage {
+        display: grid;
+        gap: 1rem;
+        align-self: start;
+        min-width: 0;
+      }
+
+      .preview {
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        background: var(--bone);
+      }
+
+      .preview canvas {
+        width: auto;
+        max-width: 100%;
+        max-height: 62vh;
+        box-shadow: 0 10px 30px rgba(45, 45, 45, 0.2);
+        cursor: grab;
+        touch-action: none;
+      }
+
+      .preview canvas:active {
+        cursor: grabbing;
+      }
+
+      .canvas-frame {
+        position: relative;
+        max-width: 100%;
+        line-height: 0;
+      }
+
+      .canvas-frame canvas {
+        display: block;
+      }
+
+      .zoom-tool,
+      .photo-edge {
+        position: absolute;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+      }
+
+      .canvas-frame.is-editing .zoom-tool,
+      .canvas-frame.is-editing .photo-edge {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .canvas-frame .zoom-tool[hidden] {
+        display: none;
+      }
+
+      .zoom-tool {
+        top: 0.6rem;
+        left: 50%;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.5rem 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(45, 45, 45, 0.85);
+        color: var(--paper);
+        font: 500 0.85rem/1 var(--font-sans);
+        transform: translateX(-50%);
+      }
+
+      .zoom-tool input {
+        width: 7rem;
+        accent-color: var(--accent);
+      }
+
+      .zoom-tool button {
+        padding: 0.35rem 0.6rem;
+        border: 0;
+        border-radius: 999px;
+        background: var(--paper);
+        color: var(--ink);
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .photo-edge {
+        left: 0;
+        right: 0;
+        height: 0;
+        border-top: 2px dashed var(--accent);
+        cursor: ns-resize;
+        touch-action: none;
+      }
+
+      .photo-edge span {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        display: grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--ink);
+        font: 800 1.1rem/1 var(--font-display);
+        transform: translate(-50%, -50%);
+        box-shadow: 0 4px 12px rgba(45, 45, 45, 0.3);
+      }
+
+      .strip-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .strip-bar h2 {
+        font-size: 1.5rem;
+      }
+
+      .strip-actions {
+        display: flex;
+        gap: 0.4rem;
+      }
+
+      .icon-button {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--ink);
+        font: 500 1.35rem/1 var(--font-display);
+        cursor: pointer;
+      }
+
+      .icon-button--primary {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .icon-button:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      .strip {
+        display: flex;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0.4rem 0.4rem 1rem;
+        list-style: none;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+      }
+
+      .strip li {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+      }
+
+      .strip li.is-dragging {
+        opacity: 0.35;
+      }
+
+      .strip li.is-drop-target {
+        box-shadow: -6px 0 0 var(--accent);
+      }
+
+      .thumb {
+        display: grid;
+        gap: 0.35rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--ink-muted);
+        font: 400 0.8rem var(--font-mono);
+        text-align: left;
+        cursor: grab;
+      }
+
+      .thumb canvas {
+        display: block;
+        width: 6.5rem;
+        height: auto;
+        outline: 3px solid transparent;
+        outline-offset: 2px;
+        box-shadow: 0 4px 12px rgba(45, 45, 45, 0.15);
+      }
+
+      .thumb[aria-current="true"] {
+        color: var(--ink);
+      }
+
+      .thumb[aria-current="true"] canvas {
+        outline-color: var(--accent);
+      }
+
+      @media (min-width: 56rem) {
+        .builder {
+          grid-template-columns: minmax(18rem, 24rem) 1fr;
+          align-items: start;
+        }
+
+        .stage {
+          position: sticky;
+          top: calc(var(--header-height) + 1.5rem);
+        }
+
+        .thumb canvas {
+          width: 8rem;
+        }
+      }
+    </style>
+  <style data-lk-theme>
+*, *::before, *::after { font-family: "Courier New", Courier, Menlo, monospace !important; }
+.wme-font, label[for="title-font"], label[for="text-font"], #title-font, #text-font { display: none !important; }
+</style><script data-lk-theme>
+(() => {
+  const native = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "font");
+  Object.defineProperty(CanvasRenderingContext2D.prototype, "font", {
+    ...native,
+    set(value) {
+      native.set.call(this, String(value).replace(/(d(?:px|pt|em|rem))(/S+)?s.*$/, '$1$2 "Courier New", Courier, Menlo, monospace'));
+    },
+  });
+})();
+</script></head>
+  <body class="has-fixed-header">
+    <header class="site-header is-shown">
+      <div class="site-header-row">
+        <a class="site-header-logo" href="index.html" aria-label="LIKKEN, ir al inicio">
+          <img class="logotipo" src="media/logotipo-ink.svg" alt="" width="2467" height="716" />
+        </a>
+        <nav class="site-header-nav" aria-label="Principal">
+          <a href="index.html">Inicio</a>
+          <a href="blog.html">Blog</a>
+        </nav>
+        <a class="site-header-cta" href="index.html#planes">Sumate</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <header class="builder-header">
+        <p class="eyebrow">Plantillas</p>
+        <h1 class="big-title">Armador de carruseles</h1>
+        <p class="builder-sub">Armá y exportá carruseles de Instagram con la identidad visual, tipografías y colores de LIKKEN.</p>
+      </header>
+
+      <div class="builder">
+        <form class="controls" id="controls">
+        <section class="group" aria-labelledby="carousel-title">
+          <h2 class="group-title" id="carousel-title">Carrusel</h2>
+          <fieldset>
+            <legend>Formato</legend>
+            <div class="options">
+              <label><input type="radio" name="format" value="post" checked /><span>Post 4:5</span></label>
+              <label><input type="radio" name="format" value="square" /><span>Cuadrado</span></label>
+              <label><input type="radio" name="format" value="story" /><span>Historia</span></label>
+            </div>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="handle" checked /> Mostrar @likken.climb</label>
+        </section>
+
+        <section class="group" aria-labelledby="slide-title">
+          <h2 class="group-title" id="slide-title">Diapositiva 1 de 1</h2>
+
+          <div>
+            <label for="from-post">Llenar con una nota del blog</label>
+            <select id="from-post"><option value="">— Elegí una nota —</option></select>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="photo-preset">Foto de la biblioteca</label>
+              <select id="photo-preset"></select>
+            </div>
+            <div>
+              <label for="photo-upload">O subí una</label>
+              <input id="photo-upload" type="file" accept="image/*" />
+            </div>
+          </div>
+
+          <div>
+            <label for="grain">Grano</label>
+            <input id="grain" name="grain" type="range" min="0" max="100" />
+          </div>
+          <label class="check"><input type="checkbox" name="grainAll" /> Grano también en el fondo</label>
+
+          <p class="hint">Tocá la foto en la vista previa: arrastrala para encuadrarla, usá el zoom que aparece encima y la manija del borde para cambiar su alto.</p>
+
+          <div>
+            <label for="category">Categoría</label>
+            <input id="category" name="category" type="text" />
+          </div>
+
+          <div>
+            <label for="title">Título</label>
+            <textarea id="title" name="title" rows="3"></textarea>
+          </div>
+
+          <div>
+            <label for="text">Texto (opcional)</label>
+            <textarea id="text" name="text" rows="3"></textarea>
+          </div>
+
+          <div>
+            <label for="footer">Pie</label>
+            <input id="footer" name="footer" type="text" />
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="title-font">Títulos</label>
+              <select id="title-font" name="titleFont"></select>
+            </div>
+            <div>
+              <label for="text-font">Textos</label>
+              <select id="text-font" name="textFont"></select>
+            </div>
+          </div>
+          <div>
+            <label for="title-weight">Peso del título</label>
+            <select id="title-weight" name="titleWeight"></select>
+          </div>
+
+          <fieldset>
+            <legend>Fondo</legend>
+            <div class="options" id="theme-options"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Color del texto</legend>
+            <div class="options" id="ink-options"></div>
+          </fieldset>
+        </section>
+
+        <div class="downloads">
+          <button class="download download--primary" type="button" id="download-current">Descargar esta</button>
+          <button class="download" type="button" id="download-all">Descargar todas</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <p class="notice" id="file-notice" hidden>
+          Estás abriendo el archivo directo desde tu equipo: el navegador no deja descargar diapositivas con fotos de la
+          biblioteca. Subí las fotos desde tu equipo, o abrí la carpeta <code>WEB</code> con un servidor local
+          (<code>python -m http.server</code>) y entrá a <code>localhost:8000/plantillas.html</code>. Publicado en internet funciona sin esto.
+        </p>
+      </form>
+
+      <div class="stage">
+        <div class="preview">
+          <div class="canvas-frame" id="canvas-frame">
+            <canvas id="canvas" tabindex="0" aria-label="Vista previa de la diapositiva: arrastrá o usá las flechas para mover la foto, más y menos para zoom"></canvas>
+            <div class="zoom-tool" id="zoom-tool">
+              <label class="visually-hidden" for="zoom">Zoom de la foto</label>
+              <span aria-hidden="true">−</span>
+              <input id="zoom" type="range" min="1" max="3" step="0.05" />
+              <span aria-hidden="true">+</span>
+              <button type="button" id="center-photo">Centrar</button>
+            </div>
+            <div class="photo-edge" id="photo-edge" role="slider" tabindex="0" aria-label="Alto de la foto" aria-valuemin="0" aria-valuemax="80">
+              <span aria-hidden="true">↕</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="strip-bar">
+          <h2 class="big-title" id="strip-title">Diapositivas</h2>
+          <div class="strip-actions">
+            <button class="icon-button" type="button" id="move-left" aria-label="Mover la diapositiva a la izquierda">←</button>
+            <button class="icon-button" type="button" id="move-right" aria-label="Mover la diapositiva a la derecha">→</button>
+            <button class="icon-button" type="button" id="remove-slide" aria-label="Quitar esta diapositiva">−</button>
+            <button class="icon-button icon-button--primary" type="button" id="add-slide" aria-label="Agregar una diapositiva">+</button>
+          </div>
+        </div>
+        <ol class="strip" id="strip" aria-label="Diapositivas del carrusel, arrastralas para ordenarlas"></ol>
+      </div>
+    </div>
+  </main>
+
+    <script src="posts.js"></script>
+    <script>
+      const FORMATS = {
+        post: { width: 1080, height: 1350 },
+        square: { width: 1080, height: 1080 },
+        story: { width: 1080, height: 1920 },
+      };
+      const THEMES = {
+        bone: { label: "Hueso", background: "#ffffff", ink: "#2d2d2d", dotOff: "rgba(45, 45, 45, 0.22)" },
+        paper: { label: "Crema", background: "#ffffff", ink: "#2d2d2d", dotOff: "rgba(45, 45, 45, 0.22)" },
+        granite: { label: "Granito", background: "#2d2d2d", ink: "#ffffff", dotOff: "rgba(255, 255, 255, 0.3)" },
+        lichen: { label: "Líquen", background: "#535353", ink: "#ffffff", dotOff: "rgba(255, 255, 255, 0.3)" },
+        orange: { label: "Naranja", background: "#898989", ink: "#2d2d2d", dotOff: "rgba(45, 45, 45, 0.3)" },
+      };
+      const PHOTO_PRESETS = [
+        "overhang", "canyon", "crag-group", "wall-pines", "boulder-spot", "wall-climber",
+        "boulder-yellow", "cave-boulder", "crashpad-forest", "lake-spires", "slab-sky", "sunset-rocks", "van", "valley",
+      ];
+      const TYPEFACES = {
+        flex: { label: "Roboto Flex", family: '"Roboto Flex", system-ui, sans-serif', title: 800, eyebrow: 500, text: 300, tracking: -0.045 },
+        mono: { label: "Roboto Mono", family: '"Roboto Mono", ui-monospace, monospace', title: 700, eyebrow: 500, text: 300, tracking: -0.05 },
+        courier: { label: "Courier Prime", family: '"Courier Prime", "Courier New", monospace', title: 700, eyebrow: 400, text: 400, tracking: -0.04 },
+        typewriter: { label: "Special Elite (Máquina)", family: '"Special Elite", "Courier New", monospace', title: 400, eyebrow: 400, text: 400, tracking: -0.03 },
+      };
+      const AUTO_WEIGHT = "auto";
+      const TITLE_WEIGHTS = {
+        [AUTO_WEIGHT]: "El de la tipografía",
+        300: "Fino",
+        400: "Normal",
+        700: "Negrita",
+        800: "Extra negrita",
+      };
+      const AUTO_INK = "auto";
+      const INKS = {
+        [AUTO_INK]: { label: "Automático", color: null },
+        granite: { label: "Granito", color: "#2d2d2d" },
+        paper: { label: "Crema", color: "#ffffff" },
+        orange: { label: "Naranja", color: "#898989" },
+        lichen: { label: "Líquen", color: "#535353" },
+        white: { label: "Blanco", color: "#ffffff" },
+      };
+      const GRAIN_TILE_SIZE = 256;
+      const GRAIN_MAX_ALPHA = 0.55;
+      const MAX_PHOTO_SHARE = 80;
+      const PHOTO_SHARE_KEY_STEP = 2;
+      const UPLOADED = "uploaded";
+      const HANDLE = "@likken.climb";
+      const FONT_FAMILY = '"Roboto Flex", system-ui, sans-serif';
+      const MONO_FAMILY = '"Special Elite", "Courier New", monospace';
+      const LAYOUT = {
+        padding: 0.06,
+        eyebrowSize: 0.05,
+        eyebrowGap: 0.012,
+        titleMaxSize: 0.13,
+        titleMinSize: 0.05,
+        titleLineHeight: 0.95,
+        titleTracking: -0.045,
+        eyebrowTracking: -0.02,
+        textSize: 0.036,
+        textLineHeight: 1.35,
+        textGap: 0.035,
+        footerSize: 0.026,
+        footerClearance: 3,
+        dotRadius: 0.0075,
+        dotGap: 0.028,
+        dotOffset: 0.03,
+        handleSize: 0.024,
+        fitStep: 2,
+      };
+      const MIN_ZOOM = 1;
+      const MAX_ZOOM = 3;
+      const ZOOM_STEP = 0.05;
+      const KEY_STEP = 2;
+      const CENTER = { x: 50, y: 50, zoom: 1 };
+      const DEFAULT_PHOTO_SHARE = 55;
+      const NEW_SLIDE_PHOTO_SHARE = 0;
+      const MAX_SLIDES = 20;
+      const THUMB_WIDTH = 256;
+      const DOWNLOAD_GAP_MS = 400;
+      const SLIDE_FIELDS = new Set(["category", "title", "text", "footer", "theme", "titleFont", "textFont", "titleWeight", "ink", "grain", "grainAll"]);
+      const TAINTED_MESSAGE =
+        "El navegador bloquea exportar fotos de la biblioteca si abrís el archivo directo. Subí las fotos desde tu equipo o abrí el sitio con un servidor local.";
+      const UNREADABLE_MESSAGE = "No se pudo leer esa imagen. Probá con JPG, PNG o WebP (las fotos HEIC del iPhone no funcionan).";
+
+      const form = document.getElementById("controls");
+      const canvas = document.getElementById("canvas");
+      const strip = document.getElementById("strip");
+      const status = document.getElementById("status");
+      const presetSelect = document.getElementById("photo-preset");
+      const postSelect = document.getElementById("from-post");
+      const slideTitle = document.getElementById("slide-title");
+      const stripTitle = document.getElementById("strip-title");
+      const buttons = {
+        left: document.getElementById("move-left"),
+        right: document.getElementById("move-right"),
+        remove: document.getElementById("remove-slide"),
+        add: document.getElementById("add-slide"),
+        downloadAll: document.getElementById("download-all"),
+      };
+      const posts = window.LIKKEN_POSTS;
+      const images = new Map();
+      const canvasFrame = document.getElementById("canvas-frame");
+      const zoomTool = document.getElementById("zoom-tool");
+      const zoomInput = document.getElementById("zoom");
+      const photoEdge = document.getElementById("photo-edge");
+
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+      const presetPath = (name) => `media/${name}-1600.webp`;
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      function createSlide(overrides) {
+        return {
+          photo: presetPath(PHOTO_PRESETS[0]),
+          photoShare: DEFAULT_PHOTO_SHARE,
+          framing: { ...CENTER },
+          category: "",
+          title: "",
+          text: "",
+          footer: "",
+          theme: "bone",
+          titleFont: "flex",
+          textFont: "flex",
+          titleWeight: AUTO_WEIGHT,
+          ink: AUTO_INK,
+          grain: 0,
+          grainAll: false,
+          ...overrides,
+        };
+      }
+
+      let slides = [
+        createSlide({ category: "Diferencial", title: "¿Qué parte tuya nadie puede copiar?", footer: "3 preguntas", grain: 45, grainAll: true }),
+        createSlide({
+          photoShare: NEW_SLIDE_PHOTO_SHARE,
+          theme: "lichen",
+          category: "Pregunta 1",
+          title: "¿Qué hacés distinto cuando nadie mira?",
+          text: "Pensá en tu forma de moverte en la roca, de acompañar o de elegir a dónde ir.",
+        }),
+        createSlide({ photo: presetPath("crag-group"), photoShare: 45, theme: "granite", category: "Pregunta 2", title: "¿Con quién compartís la ruta?" }),
+      ];
+      let selected = 0;
+
+      presetSelect.innerHTML =
+        PHOTO_PRESETS.map((name) => `<option value="${name}">${name}</option>`).join("") +
+        `<option value="${UPLOADED}" hidden>Foto subida</option>`;
+      postSelect.innerHTML += posts.map((post) => `<option value="${post.slug}">${post.title}</option>`).join("");
+      document.getElementById("theme-options").innerHTML = Object.entries(THEMES)
+        .map(
+          ([key, theme]) =>
+            `<label><input type="radio" name="theme" value="${key}" /><span><i class="swatch" style="background:${theme.background}"></i>${theme.label}</span></label>`
+        )
+        .join("");
+
+      const fontOptions = Object.entries(TYPEFACES)
+        .map(([key, typeface]) => `<option value="${key}">${typeface.label}</option>`)
+        .join("");
+      document.getElementById("title-font").innerHTML = fontOptions;
+      document.getElementById("text-font").innerHTML = fontOptions;
+      document.getElementById("title-weight").innerHTML = Object.entries(TITLE_WEIGHTS)
+        .map(([weight, label]) => `<option value="${weight}">${label}</option>`)
+        .join("");
+      document.getElementById("ink-options").innerHTML = Object.entries(INKS)
+        .map(
+          ([key, ink]) =>
+            `<label><input type="radio" name="ink" value="${key}" /><span>${ink.color ? `<i class="swatch" style="background:${ink.color}"></i>` : ""}${ink.label}</span></label>`
+        )
+        .join("");
+
+      const grainTile = (() => {
+        const tile = document.createElement("canvas");
+        tile.width = GRAIN_TILE_SIZE;
+        tile.height = GRAIN_TILE_SIZE;
+        const tileContext = tile.getContext("2d");
+        const pixels = tileContext.createImageData(GRAIN_TILE_SIZE, GRAIN_TILE_SIZE);
+        for (let offset = 0; offset < pixels.data.length; offset += 4) {
+          const value = Math.random() * 255;
+          pixels.data[offset] = value;
+          pixels.data[offset + 1] = value;
+          pixels.data[offset + 2] = value;
+          pixels.data[offset + 3] = 255;
+        }
+        tileContext.putImageData(pixels, 0, 0);
+        return tile;
+      })();
+
+      function drawGrain(context, amount, width, height) {
+        if (!amount || !height) return;
+        context.save();
+        context.globalCompositeOperation = "overlay";
+        context.globalAlpha = (amount / 100) * GRAIN_MAX_ALPHA;
+        context.fillStyle = context.createPattern(grainTile, "repeat");
+        context.fillRect(0, 0, width, height);
+        context.restore();
+      }
+
+      function imageFor(src) {
+        if (!images.has(src)) {
+          const image = new Image();
+          image.onload = renderAll;
+          image.onerror = () => (status.textContent = UNREADABLE_MESSAGE);
+          image.src = src;
+          images.set(src, image);
+        }
+        const image = images.get(src);
+        return image.complete && image.naturalWidth ? image : null;
+      }
+
+      function carouselSettings() {
+        const data = new FormData(form);
+        return { format: FORMATS[data.get("format")], handle: data.get("handle") === "on" };
+      }
+
+      const requestedFonts = new Set();
+
+      function setFont(context, weight, size, family, tracking) {
+        context.font = `${weight} ${size}px ${family}`;
+        const probe = `${weight} 40px ${family}`;
+        if (!requestedFonts.has(probe) && !document.fonts.check(probe)) {
+          requestedFonts.add(probe);
+          document.fonts.load(probe).then(renderAll);
+        }
+        context.letterSpacing = `${size * tracking}px`;
+      }
+
+      function wrapLines(context, text, maxWidth) {
+        return text.split("\n").flatMap((paragraph) => {
+          const lines = [];
+          let line = "";
+          for (const word of paragraph.split(/\s+/).filter(Boolean)) {
+            const candidate = line ? `${line} ${word}` : word;
+            if (line && context.measureText(candidate).width > maxWidth) {
+              lines.push(line);
+              line = word;
+            } else {
+              line = candidate;
+            }
+          }
+          return [...lines, line];
+        });
+      }
+
+      function drawCoverImage(context, image, height, width, framing) {
+        if (!height || !image) return;
+        const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight) * framing.zoom;
+        const sourceWidth = width / scale;
+        const sourceHeight = height / scale;
+        const sourceX = (image.naturalWidth - sourceWidth) * (framing.x / 100);
+        const sourceY = (image.naturalHeight - sourceHeight) * (framing.y / 100);
+        context.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, width, height);
+      }
+
+      function drawFooter(context, slide, position, theme, width, height, padding) {
+        const dotRadius = width * LAYOUT.dotRadius;
+        const dotGap = width * LAYOUT.dotGap;
+        const dotsY = height - padding * 0.7;
+        const dotsStart = width / 2 - ((position.total - 1) * dotGap) / 2;
+        for (let index = 0; index < position.total; index++) {
+          context.fillStyle = index === position.index ? theme.ink : theme.dotOff;
+          context.beginPath();
+          context.arc(dotsStart + index * dotGap, dotsY, dotRadius, 0, Math.PI * 2);
+          context.fill();
+        }
+        const footerSize = width * LAYOUT.footerSize;
+        const footerY = dotsY - width * LAYOUT.dotOffset;
+        if (slide.footer) {
+          setFont(context, theme.textFace.eyebrow, footerSize, theme.textFace.family, 0);
+          context.fillStyle = theme.ink;
+          context.textAlign = "center";
+          context.fillText(slide.footer, width / 2, footerY);
+          context.textAlign = "left";
+        }
+        return footerY - footerSize * LAYOUT.footerClearance;
+      }
+
+      function renderSlide(target, slide, position, settings, targetWidth) {
+        const { width, height } = settings.format;
+        const scale = targetWidth / width;
+        target.width = Math.round(width * scale);
+        target.height = Math.round(height * scale);
+        const context = target.getContext("2d");
+        context.setTransform(scale, 0, 0, scale, 0, 0);
+
+        const background = THEMES[slide.theme];
+        const titleFace = TYPEFACES[slide.titleFont];
+        const textFace = TYPEFACES[slide.textFont];
+        const titleWeight = slide.titleWeight === AUTO_WEIGHT ? titleFace.title : slide.titleWeight;
+        const ink = INKS[slide.ink].color ?? background.ink;
+        const theme = { ...background, ink, textFace };
+        const padding = width * LAYOUT.padding;
+        const contentWidth = width - padding * 2;
+        context.fillStyle = theme.background;
+        context.fillRect(0, 0, width, height);
+
+        const photoHeight = Math.round((height * slide.photoShare) / 100);
+        drawCoverImage(context, imageFor(slide.photo), photoHeight, width, slide.framing);
+
+        context.textBaseline = "alphabetic";
+        const contentBottom = drawFooter(context, slide, position, theme, width, height, padding);
+        let cursor = photoHeight + padding * 0.9;
+
+        const eyebrowSize = width * LAYOUT.eyebrowSize;
+        if (slide.category || settings.handle) {
+          cursor += eyebrowSize;
+          context.fillStyle = theme.ink;
+          if (slide.category) {
+            setFont(context, textFace.eyebrow, eyebrowSize, textFace.family, LAYOUT.eyebrowTracking);
+            context.fillText(slide.category, padding, cursor);
+          }
+          if (settings.handle) {
+            setFont(context, 400, width * LAYOUT.handleSize, MONO_FAMILY, 0);
+            context.textAlign = "right";
+            context.fillText(HANDLE, width - padding, cursor);
+            context.textAlign = "left";
+          }
+          cursor += width * LAYOUT.eyebrowGap;
+        }
+
+        const textSize = width * LAYOUT.textSize;
+        setFont(context, textFace.text, textSize, textFace.family, 0);
+        const textLines = slide.text ? wrapLines(context, slide.text, contentWidth) : [];
+        const textHeight = textLines.length ? width * LAYOUT.textGap + textLines.length * textSize * LAYOUT.textLineHeight : 0;
+
+        const available = contentBottom - cursor - textHeight;
+        let titleSize = width * LAYOUT.titleMaxSize;
+        let titleLines = [];
+        do {
+          setFont(context, titleWeight, titleSize, titleFace.family, titleFace.tracking);
+          titleLines = slide.title ? wrapLines(context, slide.title, contentWidth) : [];
+          if (titleLines.length * titleSize * LAYOUT.titleLineHeight <= available) break;
+          titleSize -= LAYOUT.fitStep;
+        } while (titleSize > width * LAYOUT.titleMinSize);
+
+        context.fillStyle = theme.ink;
+        for (const line of titleLines) {
+          cursor += titleSize * LAYOUT.titleLineHeight;
+          context.fillText(line, padding, cursor);
+        }
+
+        if (textLines.length) {
+          cursor += width * LAYOUT.textGap;
+          setFont(context, textFace.text, textSize, textFace.family, 0);
+          for (const line of textLines) {
+            cursor += textSize * LAYOUT.textLineHeight;
+            context.fillText(line, padding, cursor);
+          }
+        }
+
+        drawGrain(context, slide.grain, width, slide.grainAll ? height : photoHeight);
+      }
+
+      function slideLabel(slide, index) {
+        return `Diapositiva ${index + 1}: ${slide.title || "sin título"}`;
+      }
+
+      function syncOverlay() {
+        const slide = slides[selected];
+        photoEdge.style.top = `${slide.photoShare}%`;
+        photoEdge.setAttribute("aria-valuenow", String(slide.photoShare));
+        photoEdge.setAttribute("aria-valuetext", `${slide.photoShare}% de foto`);
+        zoomInput.value = String(slide.framing.zoom);
+        zoomTool.hidden = slide.photoShare === 0;
+      }
+
+      function setPhotoShare(value) {
+        slides[selected].photoShare = Math.round(clamp(value, 0, MAX_PHOTO_SHARE));
+        renderAll();
+      }
+
+      function renderAll() {
+        syncOverlay();
+        const settings = carouselSettings();
+        const total = slides.length;
+        renderSlide(canvas, slides[selected], { index: selected, total }, settings, settings.format.width);
+        strip.querySelectorAll(".thumb").forEach((thumb, index) => {
+          thumb.setAttribute("aria-label", slideLabel(slides[index], index));
+          renderSlide(thumb.querySelector("canvas"), slides[index], { index, total }, settings, THUMB_WIDTH);
+        });
+      }
+
+      function fillSlideFields() {
+        const slide = slides[selected];
+        const { elements } = form;
+        elements.category.value = slide.category;
+        elements.title.value = slide.title;
+        elements.text.value = slide.text;
+        elements.footer.value = slide.footer;
+        form.querySelector(`input[name="theme"][value="${slide.theme}"]`).checked = true;
+        elements.titleFont.value = slide.titleFont;
+        elements.textFont.value = slide.textFont;
+        elements.titleWeight.value = slide.titleWeight;
+        form.querySelector(`input[name="ink"][value="${slide.ink}"]`).checked = true;
+        elements.grain.value = String(slide.grain);
+        elements.grainAll.checked = slide.grainAll;
+        const preset = PHOTO_PRESETS.find((name) => presetPath(name) === slide.photo);
+        presetSelect.value = preset ?? UPLOADED;
+        postSelect.value = "";
+        slideTitle.textContent = `Diapositiva ${selected + 1} de ${slides.length}`;
+      }
+
+      function readSlideFields() {
+        const data = new FormData(form);
+        const slide = slides[selected];
+        slide.category = data.get("category").trim();
+        slide.title = data.get("title").trim();
+        slide.text = data.get("text").trim();
+        slide.footer = data.get("footer").trim();
+        slide.theme = data.get("theme");
+        slide.titleFont = data.get("titleFont");
+        slide.textFont = data.get("textFont");
+        slide.titleWeight = data.get("titleWeight");
+        slide.ink = data.get("ink");
+        slide.grain = Number(data.get("grain"));
+        slide.grainAll = data.get("grainAll") === "on";
+      }
+
+      function buildStrip() {
+        strip.replaceChildren(
+          ...slides.map((slide, index) => {
+            const item = document.createElement("li");
+            item.draggable = true;
+            item.dataset.index = String(index);
+            const thumb = document.createElement("button");
+            thumb.type = "button";
+            thumb.className = "thumb";
+            thumb.dataset.index = String(index);
+            thumb.setAttribute("aria-current", String(index === selected));
+            const preview = document.createElement("canvas");
+            preview.setAttribute("aria-hidden", "true");
+            const number = document.createElement("span");
+            number.textContent = String(index + 1).padStart(2, "0");
+            thumb.append(preview, number);
+            item.append(thumb);
+            return item;
+          })
+        );
+        stripTitle.textContent = `Diapositivas (${slides.length})`;
+        buttons.left.disabled = selected === 0;
+        buttons.right.disabled = selected === slides.length - 1;
+        buttons.remove.disabled = slides.length === 1;
+        buttons.add.disabled = slides.length >= MAX_SLIDES;
+        buttons.downloadAll.textContent = `Descargar todas (${slides.length})`;
+        fillSlideFields();
+        renderAll();
+      }
+
+      function selectSlide(index) {
+        selected = index;
+        buildStrip();
+        strip.children[selected].scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+
+      function moveSlide(from, to) {
+        if (from === to || to < 0 || to >= slides.length) return;
+        const current = slides[selected];
+        const [moved] = slides.splice(from, 1);
+        slides.splice(to, 0, moved);
+        selectSlide(slides.indexOf(current));
+        status.textContent = `Diapositiva movida al lugar ${to + 1}.`;
+      }
+
+      function addSlide() {
+        const current = slides[selected];
+        slides.splice(
+          selected + 1,
+          0,
+          createSlide({
+            photo: current.photo,
+            photoShare: NEW_SLIDE_PHOTO_SHARE,
+            theme: current.theme,
+            titleFont: current.titleFont,
+            textFont: current.textFont,
+            titleWeight: current.titleWeight,
+            ink: current.ink,
+            grain: current.grain,
+            grainAll: current.grainAll,
+            category: current.category,
+            title: "Nueva diapositiva",
+          })
+        );
+        selectSlide(selected + 1);
+        form.elements.title.focus();
+        form.elements.title.select();
+      }
+
+      function removeSlide() {
+        if (slides.length === 1) return;
+        slides.splice(selected, 1);
+        selectSlide(Math.min(selected, slides.length - 1));
+        status.textContent = "Diapositiva quitada.";
+      }
+
+      function updateFraming(changes) {
+        const slide = slides[selected];
+        slide.framing = { ...slide.framing, ...changes };
+        renderAll();
+      }
+
+      function setPhoto(src) {
+        const slide = slides[selected];
+        slide.photo = src;
+        slide.framing = { ...CENTER };
+        if (!slide.photoShare) slide.photoShare = DEFAULT_PHOTO_SHARE;
+        status.textContent = "";
+        fillSlideFields();
+        renderAll();
+      }
+
+      function fileName(index) {
+        const base = slides[0].title
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[̀-ͯ]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "");
+        return `likken-${base || "carrusel"}-${String(index + 1).padStart(2, "0")}.png`;
+      }
+
+      function exportBlob(index) {
+        const settings = carouselSettings();
+        const target = document.createElement("canvas");
+        renderSlide(target, slides[index], { index, total: slides.length }, settings, settings.format.width);
+        return new Promise((resolve, reject) => {
+          try {
+            target.toBlob(resolve, "image/png");
+          } catch (error) {
+            reject(error);
+          }
+        });
+      }
+
+      function saveBlob(blob, name) {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = name;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), DOWNLOAD_GAP_MS);
+      }
+
+      async function downloadSlides(indexes) {
+        const blocked = [];
+        for (const index of indexes) {
+          try {
+            saveBlob(await exportBlob(index), fileName(index));
+            await wait(DOWNLOAD_GAP_MS);
+          } catch (error) {
+            blocked.push(index + 1);
+          }
+        }
+        const saved = indexes.length - blocked.length;
+        status.textContent = blocked.length
+          ? `${saved ? `Descargadas ${saved}. ` : ""}No se pudo exportar: ${blocked.join(", ")}. ${TAINTED_MESSAGE}`
+          : saved === 1
+            ? `Descargada: ${fileName(indexes[0])}`
+            : `Descargadas ${saved} diapositivas.`;
+      }
+
+      form.addEventListener("submit", (event) => event.preventDefault());
+      form.addEventListener("input", (event) => {
+        if (SLIDE_FIELDS.has(event.target.name)) readSlideFields();
+        renderAll();
+      });
+      presetSelect.addEventListener("change", () => setPhoto(presetPath(presetSelect.value)));
+      document.getElementById("photo-upload").addEventListener("change", (event) => {
+        const [file] = event.target.files;
+        if (!file) return;
+        setPhoto(URL.createObjectURL(file));
+        event.target.value = "";
+      });
+      postSelect.addEventListener("change", () => {
+        const post = posts.find((candidate) => candidate.slug === postSelect.value);
+        if (!post) return;
+        Object.assign(slides[selected], {
+          category: post.category,
+          title: post.title,
+          footer: `${post.readingMinutes} min · nota nueva en el blog`,
+        });
+        setPhoto(`${post.cover}-1600.webp`);
+      });
+      document.getElementById("center-photo").addEventListener("click", () => updateFraming(CENTER));
+      document.getElementById("download-current").addEventListener("click", () => downloadSlides([selected]));
+      buttons.downloadAll.addEventListener("click", () => downloadSlides(slides.map((slide, index) => index)));
+      buttons.add.addEventListener("click", addSlide);
+      buttons.remove.addEventListener("click", removeSlide);
+      buttons.left.addEventListener("click", () => moveSlide(selected, selected - 1));
+      buttons.right.addEventListener("click", () => moveSlide(selected, selected + 1));
+
+      strip.addEventListener("click", (event) => {
+        const thumb = event.target.closest(".thumb");
+        if (thumb) selectSlide(Number(thumb.dataset.index));
+      });
+
+      let dragFrom = null;
+      const clearDropTargets = () => strip.querySelectorAll(".is-drop-target").forEach((item) => item.classList.remove("is-drop-target"));
+      strip.addEventListener("dragstart", (event) => {
+        const item = event.target.closest("li");
+        dragFrom = Number(item.dataset.index);
+        item.classList.add("is-dragging");
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", String(dragFrom));
+      });
+      strip.addEventListener("dragover", (event) => {
+        const item = event.target.closest("li");
+        if (dragFrom === null || !item) return;
+        event.preventDefault();
+        clearDropTargets();
+        item.classList.add("is-drop-target");
+      });
+      strip.addEventListener("drop", (event) => {
+        const item = event.target.closest("li");
+        if (dragFrom === null || !item) return;
+        event.preventDefault();
+        const from = dragFrom;
+        dragFrom = null;
+        moveSlide(from, Number(item.dataset.index));
+      });
+      strip.addEventListener("dragend", () => {
+        dragFrom = null;
+        clearDropTargets();
+        strip.querySelectorAll(".is-dragging").forEach((item) => item.classList.remove("is-dragging"));
+      });
+
+      const startEditing = () => canvasFrame.classList.add("is-editing");
+      document.addEventListener("pointerdown", (event) => {
+        if (!canvasFrame.contains(event.target)) canvasFrame.classList.remove("is-editing");
+      });
+      canvasFrame.addEventListener("focusin", startEditing);
+      canvasFrame.addEventListener("focusout", (event) => {
+        if (!canvasFrame.contains(event.relatedTarget)) canvasFrame.classList.remove("is-editing");
+      });
+      zoomInput.addEventListener("input", () => updateFraming({ zoom: Number(zoomInput.value) }));
+
+      photoEdge.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        photoEdge.focus();
+        photoEdge.setPointerCapture(event.pointerId);
+        const move = (moveEvent) => {
+          const rect = canvasFrame.getBoundingClientRect();
+          setPhotoShare(((moveEvent.clientY - rect.top) / rect.height) * 100);
+        };
+        const end = () => {
+          photoEdge.removeEventListener("pointermove", move);
+          photoEdge.removeEventListener("pointerup", end);
+          photoEdge.removeEventListener("pointercancel", end);
+        };
+        photoEdge.addEventListener("pointermove", move);
+        photoEdge.addEventListener("pointerup", end);
+        photoEdge.addEventListener("pointercancel", end);
+      });
+
+      photoEdge.addEventListener("keydown", (event) => {
+        const steps = { ArrowUp: -PHOTO_SHARE_KEY_STEP, ArrowDown: PHOTO_SHARE_KEY_STEP };
+        if (!steps[event.key]) return;
+        event.preventDefault();
+        setPhotoShare(slides[selected].photoShare + steps[event.key]);
+      });
+
+      canvas.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        canvas.focus();
+        startEditing();
+        canvas.setPointerCapture(event.pointerId);
+        const slide = slides[selected];
+        const start = { px: event.clientX, py: event.clientY, ...slide.framing };
+        const rect = canvas.getBoundingClientRect();
+        const width = rect.width;
+        const height = (rect.height * slide.photoShare) / 100 || width;
+        const move = (moveEvent) => {
+          const dx = ((moveEvent.clientX - start.px) / width) * 100;
+          const dy = ((moveEvent.clientY - start.py) / height) * 100;
+          updateFraming({ x: clamp(start.x - dx, 0, 100), y: clamp(start.y - dy, 0, 100) });
+        };
+        const end = () => {
+          canvas.removeEventListener("pointermove", move);
+          canvas.removeEventListener("pointerup", end);
+          canvas.removeEventListener("pointercancel", end);
+        };
+        canvas.addEventListener("pointermove", move);
+        canvas.addEventListener("pointerup", end);
+        canvas.addEventListener("pointercancel", end);
+      });
+
+      canvas.addEventListener("keydown", (event) => {
+        const { x, y, zoom } = slides[selected].framing;
+        const moves = {
+          ArrowLeft: { x: clamp(x + KEY_STEP, 0, 100) },
+          ArrowRight: { x: clamp(x - KEY_STEP, 0, 100) },
+          ArrowUp: { y: clamp(y + KEY_STEP, 0, 100) },
+          ArrowDown: { y: clamp(y - KEY_STEP, 0, 100) },
+          "+": { zoom: clamp(zoom + ZOOM_STEP * 2, MIN_ZOOM, MAX_ZOOM) },
+          "-": { zoom: clamp(zoom - ZOOM_STEP * 2, MIN_ZOOM, MAX_ZOOM) },
+        };
+        if (!moves[event.key]) return;
+        event.preventDefault();
+        updateFraming(moves[event.key]);
+      });
+
+      document.getElementById("file-notice").hidden = location.protocol !== "file:";
+      buildStrip();
+      Promise.all(
+        Object.values(TYPEFACES)
+          .flatMap((typeface) => [typeface.title, typeface.eyebrow, typeface.text].map((weight) => `${weight} 40px ${typeface.family}`))
+          .concat(`500 40px ${FONT_FAMILY}`, `400 40px ${MONO_FAMILY}`)
+          .map((font) => document.fonts.load(font))
+      ).finally(renderAll);
+    </script>
+    <script src="site.js"></script>
+    <script
+      src="vendor/web-mock-editor-2.6.0.js"
+      data-page="likken-mock-9-plantillas"
+      data-exclude=".logotipo"
+    ></script>
+  </body>
+</html>

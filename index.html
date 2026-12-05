@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIKKEN — Versiones de la web</title>
+<meta name="description" content="Menú para recorrer todas las versiones de la web de LIKKEN.">
+<style>
+  :root {
+    --white: #ffffff;
+    --black: #121212;
+    --gray: #5c5c5c;
+    --heading: "Courier New", Courier, Menlo, monospace;
+    --text: "Courier New", Courier, Menlo, monospace;
+    --gap: clamp(1rem, 3vw, 2rem);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--white); color: var(--black); font: 1rem/1.55 var(--text); }
+  a { color: inherit; }
+  header :focus-visible { outline-color: var(--white); }
+  :focus-visible { outline: 3px solid var(--gray); outline-offset: 3px; }
+  .wrap { width: min(1180px, 100% - 2 * var(--gap)); margin-inline: auto; }
+
+  header { background: var(--black); color: var(--white); padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3.5rem); }
+  .brand { display: flex; align-items: center; gap: .75rem; font: 700 1rem/1 var(--heading); letter-spacing: .3em; color: var(--white); }
+  .brand::before { content: ""; width: .75rem; height: .75rem; border-radius: 50%; background: var(--white); }
+  h1 { font: 700 clamp(2rem, 7vw, 4.5rem)/.95 var(--heading); margin: 1.25rem 0 1rem; }
+  .lead { max-width: 46rem; margin: 0; font-size: 1.05rem; }
+
+  .steps { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); counter-reset: step; }
+  .steps li { counter-increment: step; border: 1px solid #ffffff33; border-radius: var(--radius); padding: 1rem 1.1rem 1.1rem; }
+  .steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; margin-bottom: .5rem; border-radius: 50%; background: var(--white); color: var(--black); font: 700 .95rem/1 var(--heading); }
+  .steps strong { display: block; font-family: var(--heading); font-size: 1.05rem; }
+  kbd { font: 700 .9em var(--text); background: var(--white); color: var(--black); padding: 0 .35em; border-radius: 4px; }
+
+  main { padding: clamp(2rem, 6vw, 4rem) 0; }
+  section + section { margin-top: clamp(2.5rem, 6vw, 4rem); }
+  h2 { font: 700 clamp(1.5rem, 4vw, 2.2rem)/1.1 var(--heading); margin: 0 0 .35rem;  }
+  .group-note { margin: 0 0 1.5rem; color: var(--gray); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+
+  .card { display: flex; flex-direction: column; border: 2px solid var(--black); border-radius: var(--radius); padding: 1.25rem; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: var(--gray); transform: translateY(-2px); }
+  .num { font: 700 2.6rem/1 var(--heading); color: var(--gray);  }
+  .card h3 { font: 700 1.3rem/1.2 var(--heading); margin: .6rem 0 .4rem; }
+  .card p { margin: 0 0 1.1rem; flex: 1; }
+  .open { display: inline-flex; justify-content: center; align-items: center; gap: .5rem; min-height: 2.9rem; padding: .6rem 1.1rem; border-radius: 999px; background: var(--black); color: var(--white); font: 700 1rem/1 var(--heading); text-decoration: none; }
+  .open:hover { background: var(--gray); }
+  .pages { display: flex; flex-wrap: wrap; gap: .4rem; margin: .85rem 0 0; padding: 0; list-style: none; }
+  .pages a { display: inline-block; padding: .2rem .65rem; border: 1px solid var(--gray); border-radius: 999px; font-size: .9rem; text-decoration: none; }
+  .pages a:hover { background: var(--gray); color: var(--white); }
+
+  footer { border-top: 2px solid var(--black); padding: 1.5rem 0 2.5rem; font-size: .9rem; }
+  footer p { margin: 0 0 .5rem; max-width: 60rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">LIKKEN</div>
+    <h1>Versiones de la web</h1>
+    <p class="lead">Acá están todas las propuestas de la página, una al lado de la otra. Elegí cualquiera para verla; con el botón <kbd>Atrás</kbd> del navegador volvés a este menú.</p>
+    <ol class="steps">
+      <li><strong>Elegí una versión</strong>Tocá «Ver versión» en cualquiera de las tarjetas de abajo.</li>
+      <li><strong>Tocá «Editar»</strong>Es el botón que aparece en una esquina de la página.</li>
+      <li><strong>Cambiá las fotos</strong>Sobre cada foto aparece «Cambiar»: elegí una de tu compu. Movela, hacé zoom y tocá «Listo».</li>
+    </ol>
+  </div>
+</header>
+<main class="wrap" id="versions"></main>
+<footer class="wrap">
+  <p>Los cambios de fotos quedan guardados solo en tu navegador y en tu dispositivo: nadie más los ve.</p>
+  <p>«Restablecer todo» (en el modo Editar) vuelve una versión a como estaba.</p>
+</footer>
+<script>
+  const VERSIONS = [{"number":1,"title":"Habitar la roca","description":"La primera home: una sola página larga con el concepto de la marca.","group":"Primeras propuestas","pages":[{"label":"Inicio","file":"index.html","href":"versiones/mock-1/index.html"}]},{"number":2,"title":"Home con secciones","description":"Home con páginas internas de blog, entrenamiento y shop.","group":"Primeras propuestas","pages":[{"label":"Inicio","file":"index.html","href":"versiones/mock-2/index.html"},{"label":"Blog","file":"blog.html","href":"versiones/mock-2/blog.html"},{"label":"Entrenamiento","file":"entrenamiento.html","href":"versiones/mock-2/entrenamiento.html"},{"label":"Shop","file":"shop.html","href":"versiones/mock-2/shop.html"}]},{"number":3,"title":"Editorial","description":"Home con aire de revista: fotos grandes y textos largos.","group":"Primeras propuestas","pages":[{"label":"Inicio","file":"index.html","href":"versiones/mock-3/index.html"}]},{"number":4,"title":"Comunidad","description":"Home centrada en la comunidad de escaladores/as.","group":"Primeras propuestas","pages":[{"label":"Inicio","file":"index.html","href":"versiones/mock-4/index.html"}]},{"number":5,"title":"Experiencias","description":"Home tipo tienda de experiencias y salidas.","group":"Primeras propuestas","pages":[{"label":"Inicio","file":"index.html","href":"versiones/mock-5/index.html"}]},{"number":6,"title":"Catálogo outdoor","description":"Home tipo catálogo de indumentaria y accesorios.","group":"Primeras propuestas","pages":[{"label":"Inicio","file":"index.html","href":"versiones/mock-6/index.html"}]},{"number":7,"title":"Rock trip 2026","description":"Home armada alrededor de un viaje destacado.","group":"Primeras propuestas","pages":[{"label":"Inicio","file":"index.html","href":"versiones/mock-7/index.html"}]},{"number":8,"title":"Minimalista","description":"Home minimalista, con bordes redondeados y mucha foto.","group":"Primeras propuestas","pages":[{"label":"Inicio","file":"index.html","href":"versiones/mock-8/index.html"}]},{"number":9,"title":"Comunidad + blog","description":"Home de comunidad con blog, formas de roca y plantillas de Instagram.","group":"Primeras propuestas","pages":[{"label":"Inicio","file":"index.html","href":"versiones/mock-9/index.html"},{"label":"Blog","file":"blog.html","href":"versiones/mock-9/blog.html"},{"label":"Formas de roca","file":"formas.html","href":"versiones/mock-9/formas.html"},{"label":"Plantillas de Instagram","file":"plantillas.html","href":"versiones/mock-9/plantillas.html"}]},{"number":10,"title":"Sitio con usuarios","description":"La versión más completa: blog, formas, plantillas, ingreso de usuarios, evaluación y panel.","group":"Sitio completo","pages":[{"label":"Inicio","file":"index.html","href":"versiones/sitio-usuarios/index.html"},{"label":"Blog","file":"blog/index.html","href":"versiones/sitio-usuarios/blog/index.html"},{"label":"Formas","file":"formas/index.html","href":"versiones/sitio-usuarios/formas/index.html"},{"label":"Plantillas de Instagram","file":"plantillas/index.html","href":"versiones/sitio-usuarios/plantillas/index.html"},{"label":"Ingresar","file":"ingresar/index.html","href":"versiones/sitio-usuarios/ingresar/index.html"},{"label":"Evaluación","file":"evaluacion/index.html","href":"versiones/sitio-usuarios/evaluacion/index.html"},{"label":"Panel de evaluaciones","file":"admin/evaluaciones/index.html","href":"versiones/sitio-usuarios/admin/evaluaciones/index.html"}]},{"number":11,"title":"Inicio orgánico","description":"El sitio completo con una home de formas orgánicas, como manchas de liquen.","group":"Sitio completo","pages":[{"label":"Inicio","file":"index.html","href":"versiones/sitio-organico/index.html"},{"label":"Blog","file":"blog/index.html","href":"versiones/sitio-organico/blog/index.html"},{"label":"Formas","file":"formas/index.html","href":"versiones/sitio-organico/formas/index.html"},{"label":"Plantillas de Instagram","file":"plantillas/index.html","href":"versiones/sitio-organico/plantillas/index.html"},{"label":"Ingresar","file":"ingresar/index.html","href":"versiones/sitio-organico/ingresar/index.html"},{"label":"Evaluación","file":"evaluacion/index.html","href":"versiones/sitio-organico/evaluacion/index.html"},{"label":"Panel de evaluaciones","file":"admin/evaluaciones/index.html","href":"versiones/sitio-organico/admin/evaluaciones/index.html"}]},{"number":12,"title":"Inicio con líneas","description":"El sitio completo con una home de líneas topográficas.","group":"Sitio completo","pages":[{"label":"Inicio","file":"index.html","href":"versiones/sitio-lineas/index.html"},{"label":"Blog","file":"blog/index.html","href":"versiones/sitio-lineas/blog/index.html"},{"label":"Formas","file":"formas/index.html","href":"versiones/sitio-lineas/formas/index.html"},{"label":"Plantillas de Instagram","file":"plantillas/index.html","href":"versiones/sitio-lineas/plantillas/index.html"},{"label":"Ingresar","file":"ingresar/index.html","href":"versiones/sitio-lineas/ingresar/index.html"},{"label":"Evaluación","file":"evaluacion/index.html","href":"versiones/sitio-lineas/evaluacion/index.html"},{"label":"Panel de evaluaciones","file":"admin/evaluaciones/index.html","href":"versiones/sitio-lineas/admin/evaluaciones/index.html"}]},{"number":13,"title":"Inicio editorial","description":"El sitio completo con una home editorial, de fotos grandes y relato.","group":"Sitio completo","pages":[{"label":"Inicio","file":"index.html","href":"versiones/sitio-editorial/index.html"},{"label":"Blog","file":"blog/index.html","href":"versiones/sitio-editorial/blog/index.html"},{"label":"Formas","file":"formas/index.html","href":"versiones/sitio-editorial/formas/index.html"},{"label":"Plantillas de Instagram","file":"plantillas/index.html","href":"versiones/sitio-editorial/plantillas/index.html"},{"label":"Ingresar","file":"ingresar/index.html","href":"versiones/sitio-editorial/ingresar/index.html"},{"label":"Evaluación","file":"evaluacion/index.html","href":"versiones/sitio-editorial/evaluacion/index.html"},{"label":"Panel de evaluaciones","file":"admin/evaluaciones/index.html","href":"versiones/sitio-editorial/admin/evaluaciones/index.html"}]}];
+  const GROUP_NOTES = {
+    "Primeras propuestas": "Distintas ideas para la página de inicio.",
+    "Sitio completo": "El sitio con todas sus páginas. Cambia la página de inicio entre una y otra.",
+  };
+  const escape = (text) => String(text).replace(/[&<>"]/g, (char) => `&#${char.charCodeAt(0)};`);
+  const groups = [...new Set(VERSIONS.map((version) => version.group))];
+  const card = ({ number, title, description, pages }) => {
+    const [home, ...inner] = pages;
+    const innerLinks = inner.length
+      ? `<ul class="pages" aria-label="Otras páginas de la versión ${number}">${inner.map((page) => `<li><a href="${escape(page.href)}">${escape(page.label)}</a></li>`).join("")}</ul>`
+      : "";
+    return `<li class="card">
+      <span class="num" aria-hidden="true">${String(number).padStart(2, "0")}</span>
+      <h3>Versión ${number} · ${escape(title)}</h3>
+      <p>${escape(description)}</p>
+      <a class="open" href="${escape(home.href)}">Ver versión ${number} →</a>
+      ${innerLinks}
+    </li>`;
+  };
+  document.getElementById("versions").innerHTML = groups
+    .map((group, index) => `<section aria-labelledby="group-${index}">
+      <h2 id="group-${index}">${escape(group)}</h2>
+      <p class="group-note">${escape(GROUP_NOTES[group] ?? "")}</p>
+      <ul class="grid">${VERSIONS.filter((version) => version.group === group).map(card).join("")}</ul>
+    </section>`)
+    .join("");
+</script>
+</body>
+</html>

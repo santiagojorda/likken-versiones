@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LIKKEN — Habitar la roca</title>
+    <link rel="icon" type="image/svg+xml" href="media/isotipo-accent.svg" />
+    <meta
+      name="description"
+      content="Proyecto de entrenamiento, viajes y experiencias de escalada pensado para acompañar a personas con intereses y objetivos diversos."
+    />
+    <meta property="og:title" content="LIKKEN — Habitar la roca" />
+    <meta
+      property="og:description"
+      content="Entrenamiento, viajes y comunidad de escalada."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@300;400;700&family=Roboto+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #2d2d2d;
+        --ink-deep: #232323;
+        --paper: #ffffff;
+        --white: #ffffff;
+        --surface: #f4f4f4;
+        --accent: #898989;
+        --paper-muted: rgba(255, 255, 255, 0.72);
+        --ink-muted: rgba(45, 45, 45, 0.72);
+        --line: rgba(255, 255, 255, 0.22);
+        --line-ink: rgba(45, 45, 45, 0.16);
+        --paper-deep: #ffffff;
+        --font-body: "Roboto Flex", system-ui, sans-serif;
+        --font-mono: "Roboto Mono", ui-monospace, monospace;
+        --gutter: 1.25rem;
+        --max-width: 72rem;
+        --header-height: 4.25rem;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: var(--header-height);
+      }
+
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-weight: 300;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        line-height: 1.1;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: var(--max-width);
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+      }
+
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .hero .eyebrow {
+        color: var(--paper-muted);
+      }
+
+      .button {
+        display: inline-block;
+        padding: 0.9rem 1.6rem;
+        border: 2px solid var(--accent);
+        background: var(--accent);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background 0.2s, color 0.2s;
+      }
+
+      .button:hover {
+        background: transparent;
+        color: var(--ink);
+      }
+
+      .button--ghost {
+        background: transparent;
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+
+      .button--ghost:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .hero .button:hover,
+      .hero .button--ghost {
+        color: var(--paper);
+      }
+
+      .hero .button--ghost {
+        border-color: var(--paper);
+      }
+
+      .hero .button--ghost:hover {
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        height: var(--header-height);
+        background: var(--white);
+        border-bottom: 1px solid var(--line-ink);
+      }
+
+      .site-header .wrap {
+        height: 100%;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+
+      .logo {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 1.5rem;
+        letter-spacing: 0.18em;
+        text-decoration: none;
+      }
+
+      .menu-toggle {
+        justify-self: start;
+        padding: 0.5rem 0;
+        background: none;
+        border: 0;
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .header-cta {
+        justify-self: end;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .header-cta:hover {
+        color: var(--accent);
+      }
+
+      .menu {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        padding: var(--gutter);
+        background: var(--white);
+      }
+
+      .menu.is-open {
+        display: flex;
+      }
+
+      .menu-close {
+        position: absolute;
+        top: 1rem;
+        right: var(--gutter);
+        padding: 0.5rem;
+        background: none;
+        border: 0;
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .menu ul {
+        margin: 0 auto;
+        padding: 0;
+        width: 100%;
+        max-width: var(--max-width);
+        list-style: none;
+      }
+
+      .menu a {
+        display: block;
+        padding: 0.5rem 0;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: clamp(2rem, 8vw, 4rem);
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .menu a:hover {
+        color: var(--accent);
+      }
+
+      .hero {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        min-height: calc(100svh - var(--header-height));
+        padding-block: 4rem 3.5rem;
+        overflow: hidden;
+        background: var(--ink-deep);
+        color: var(--paper);
+      }
+
+      .media-fill {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .shade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(35, 35, 35, 0.9) 0%, rgba(35, 35, 35, 0.45) 55%, rgba(35, 35, 35, 0.3) 100%);
+      }
+
+      .video-toggle {
+        position: absolute;
+        right: 1rem;
+        bottom: 1rem;
+        z-index: 2;
+        padding: 0.5rem 0.9rem;
+        border: 1px solid #ffffff;
+        background: rgba(35, 35, 35, 0.6);
+        color: #ffffff;
+        font-family: "Roboto Mono", ui-monospace, monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .video-toggle:hover {
+        background: #ffffff;
+        color: #2d2d2d;
+      }
+
+
+      .hero .wrap {
+        position: relative;
+      }
+
+      .hero h1 {
+        max-width: 14ch;
+        margin-block: 1rem 1.25rem;
+        font-size: clamp(3rem, 12vw, 7.5rem);
+        color: var(--paper);
+      }
+
+      .hero h1 span {
+        color: var(--accent);
+      }
+
+      .hero p.lead {
+        max-width: 34rem;
+        margin-bottom: 2rem;
+        font-size: 1.1875rem;
+        color: var(--paper-muted);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .section {
+        padding-block: 4.5rem;
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.75rem, 6vw, 3rem);
+      }
+
+      .cards {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 22rem;
+        padding: 1.5rem;
+        border: 1px solid var(--line-ink);
+        text-decoration: none;
+        transition: border-color 0.2s, transform 0.2s;
+      }
+
+      .card:hover {
+        border-color: var(--accent);
+        transform: translateY(-4px);
+      }
+
+      .card-art {
+        display: block;
+        width: 100%;
+        height: 12rem;
+        object-fit: cover;
+        color: var(--accent);
+      }
+
+      .card h3 {
+        margin-block: 1.5rem 0.75rem;
+        font-size: 1.5rem;
+      }
+
+      .card p {
+        color: var(--ink-muted);
+      }
+
+      .card-link {
+        margin-top: 1.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .about {
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .about .eyebrow {
+        color: var(--ink);
+        opacity: 0.7;
+      }
+
+      .about-grid {
+        display: grid;
+        gap: 2rem;
+      }
+
+      .about h2 {
+        font-size: clamp(2rem, 7vw, 4rem);
+      }
+
+      .about h2 span {
+        color: var(--accent);
+      }
+
+      .about-copy {
+        display: grid;
+        gap: 1.25rem;
+        font-size: 1.125rem;
+        font-weight: 400;
+      }
+
+      .beliefs {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--line-ink);
+      }
+
+      .beliefs li {
+        padding-block: 1.25rem;
+        border-bottom: 1px solid var(--line-ink);
+        font-family: var(--font-mono);
+        font-size: clamp(1.125rem, 3.4vw, 1.75rem);
+        font-weight: 400;
+        line-height: 1.3;
+      }
+
+      .beliefs li::before {
+        content: "→ ";
+        color: var(--accent);
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 9rem;
+        gap: 0.75rem;
+      }
+
+      .tile {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        padding: 0.75rem;
+        background: var(--ink-deep);
+        border: 1px solid var(--line-ink);
+        overflow: hidden;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--paper-muted);
+      }
+
+      .tile img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .tile--wide {
+        grid-column: span 2;
+      }
+
+      .tile--tall {
+        grid-row: span 2;
+      }
+
+      .tile--paper {
+        background: var(--white);
+        color: var(--ink);
+      }
+
+      .tile--accent {
+        background: var(--accent);
+        color: var(--ink);
+      }
+
+      .subscribe {
+        border-top: 1px solid var(--line-ink);
+      }
+
+      .subscribe-inner {
+        display: grid;
+        gap: 2rem;
+      }
+
+      .subscribe h2 {
+        font-size: clamp(1.75rem, 6vw, 3rem);
+      }
+
+      .subscribe p {
+        margin-top: 1rem;
+        color: var(--ink-muted);
+      }
+
+      .form {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .form label {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .form input {
+        width: 100%;
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--ink);
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 400;
+      }
+
+      .form input::placeholder {
+        color: var(--ink-muted);
+      }
+
+      .form button {
+        cursor: pointer;
+        font-size: 1.125rem;
+      }
+
+      .site-footer {
+        padding-block: 3rem 2rem;
+        border-top: 1px solid var(--line);
+        background: var(--ink-deep);
+        color: var(--paper);
+      }
+
+      .footer-grid {
+        display: grid;
+        gap: 2rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      .footer-note {
+        margin-top: 2rem;
+        font-size: 0.875rem;
+        color: var(--paper-muted);
+      }
+
+      @media (min-width: 48rem) {
+        :root {
+          --gutter: 2rem;
+        }
+
+        .cards {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .about-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+        }
+
+        .gallery {
+          grid-template-columns: repeat(4, 1fr);
+          grid-auto-rows: 12rem;
+        }
+
+        .subscribe-inner {
+          grid-template-columns: 1fr 1fr;
+          align-items: end;
+          gap: 4rem;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr auto;
+          align-items: end;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        * {
+          transition: none !important;
+        }
+      }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45em;
+      }
+
+      .logotipo {
+        display: block;
+        width: auto;
+        height: 1.35em;
+        flex-shrink: 0;
+      }
+      @media (max-width: 29.99rem) {
+        .header-cta {
+          visibility: hidden;
+        }
+      }
+    </style>
+  <style data-lk-theme>
+*, *::before, *::after { font-family: "Courier New", Courier, Menlo, monospace !important; }
+.wme-font, label[for="title-font"], label[for="text-font"], #title-font, #text-font { display: none !important; }
+</style><script data-lk-theme>
+(() => {
+  const native = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "font");
+  Object.defineProperty(CanvasRenderingContext2D.prototype, "font", {
+    ...native,
+    set(value) {
+      native.set.call(this, String(value).replace(/(d(?:px|pt|em|rem))(/S+)?s.*$/, '$1$2 "Courier New", Courier, Menlo, monospace'));
+    },
+  });
+})();
+</script></head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          Menú
+        </button>
+        <a class="logo" href="#inicio" aria-label="LIKKEN, ir al inicio"
+          ><img class="logotipo" src="media/logotipo-ink.svg" alt="LIKKEN" width="2467" height="716" /></a
+        >
+        <a class="header-cta" href="#contacto">Contacto</a>
+      </div>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Principal">
+      <button class="menu-close" type="button" aria-label="Cerrar menú">
+        ✕
+      </button>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#ofrece">Qué ofrece</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#creemos">En qué creemos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <main id="inicio">
+      <section class="hero">
+        <video class="media-fill" id="hero-video" muted loop playsinline preload="metadata" poster="media/boulder-spot-poster.webp" data-autoplay>
+          <source src="media/boulder-spot.mp4" type="video/mp4" />
+        </video>
+        <div class="shade"></div>
+        <button class="video-toggle" type="button" data-video-toggle="hero-video">Pausar video</button>
+        <div class="wrap">
+          <p class="eyebrow">Entrenamiento · Viajes · Comunidad</p>
+          <h1>Habitar la <span>roca</span></h1>
+          <p class="lead">
+            Escalar no es solamente ascender. Es una forma de habitar el mundo.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#ofrece">Descubrir</a>
+            <a class="button button--ghost" href="#contacto">Escribinos</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ofrece" aria-labelledby="ofrece-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="ofrece-title">¿Qué ofrece?</h2>
+            <p class="eyebrow">Tres formas de recorrer la roca</p>
+          </div>
+          <div class="cards">
+            <a class="card" href="#contacto">
+              <div>
+                <img class="card-art" src="media/belay-ropes-800.webp" srcset="media/belay-ropes-800.webp 800w, media/belay-ropes-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" alt="Manos asegurando con cuerda y material de escalada" loading="lazy" decoding="async" />
+                <h3>Entrenamiento</h3>
+                <p>
+                  Programas presenciales y online adaptados a cada persona, con
+                  seguimiento personalizado y objetivos construidos en conjunto.
+                </p>
+              </div>
+              <span class="card-link">Conocer más →</span>
+            </a>
+            <a class="card" href="#contacto">
+              <div>
+                <img class="card-art" src="media/crashpad-ridge-800.webp" srcset="media/crashpad-ridge-800.webp 800w, media/crashpad-ridge-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" alt="Persona caminando con un crashpad por una ladera de roca" loading="lazy" decoding="async" />
+                <h3>Viajes y experiencias</h3>
+                <p>
+                  Salidas a la roca, clínicas y viajes nacionales e
+                  internacionales pensados para conocer nuevos lugares,
+                  descubrir estilos de escalada y compartir experiencias.
+                </p>
+              </div>
+              <span class="card-link">Conocer más →</span>
+            </a>
+            <a class="card" href="#contacto">
+              <div>
+                <img class="card-art" src="media/crag-group-800.webp" srcset="media/crag-group-800.webp 800w, media/crag-group-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" alt="Grupo de escaladores/as al pie de una pared" loading="lazy" decoding="async" />
+                <h3>Comunidad</h3>
+                <p>
+                  Un espacio donde aprender, intercambiar conocimientos, generar
+                  vínculos y crecer junto a otras personas que comparten la
+                  misma pasión.
+                </p>
+              </div>
+              <span class="card-link">Conocer más →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about" id="nosotros" aria-labelledby="nosotros-title">
+        <div class="wrap about-grid">
+          <div>
+            <p class="eyebrow">¿Qué es LIKKEN?</p>
+            <h2 id="nosotros-title">Un/a compañero/a de <span>ruta</span></h2>
+          </div>
+          <div class="about-copy">
+            <p>
+              LIKKEN es un proyecto de entrenamiento, viajes y experiencias de
+              escalada pensado para acompañar a personas con intereses y
+              objetivos diversos.
+            </p>
+            <p>
+              Más que ofrecer un servicio, propone construir recorridos
+              personalizados. Algunas personas llegan buscando destrabar un
+              proyecto, otras quieren conocer nuevos lugares, mejorar su
+              técnica, prepararse físicamente o simplemente empezar a escalar.
+              Todas esas búsquedas tienen lugar dentro de LIKKEN.
+            </p>
+            <p>
+              LIKKEN entiende la escalada como una forma de explorar el mundo,
+              habitar la naturaleza y generar vínculos con otras personas.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="creemos" aria-labelledby="creemos-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="creemos-title">¿En qué creemos?</h2>
+          </div>
+          <ul class="beliefs">
+            <li>No creemos que escalar sea solamente llegar arriba.</li>
+            <li>Creemos en aprender a observar.</li>
+            <li>Creemos que la roca no es un obstáculo. Es paisaje, memoria y hogar.</li>
+            <li>Creemos que entrenar también es jugar.</li>
+            <li>Creemos en los procesos largos. En el tiempo compartido.</li>
+            <li>Creemos que la comunidad hace mejores escaladores/as y mejores personas.</li>
+            <li>Creemos que cada proyecto merece un camino distinto.</li>
+            <li>Que viajar no es consumir lugares, sino habitarlos.</li>
+            <li>Que la naturaleza no es un escenario; es parte de la experiencia.</li>
+            <li>Creemos que el conocimiento se construye compartiendo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="galeria-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="galeria-title">Desde la roca</h2>
+            <p class="eyebrow">@likken.climb</p>
+          </div>
+          <div class="gallery">
+            <div class="tile tile--wide tile--tall"><img class="media-fill" src="media/boulder-spot-800.webp" srcset="media/boulder-spot-800.webp 800w, media/boulder-spot-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="Boulder en la montaña con compañeros/as haciendo spot" loading="lazy" decoding="async" /></div>
+            <div class="tile"><img class="media-fill" src="media/boulder-yellow-800.webp" srcset="media/boulder-yellow-800.webp 800w, media/boulder-yellow-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="Escalador en un bloque de granito con crashpads" loading="lazy" decoding="async" /></div>
+            <div class="tile"><img class="media-fill" src="media/overhang-800.webp" srcset="media/overhang-800.webp 800w, media/overhang-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="Escaladora en un desplome de roca" loading="lazy" decoding="async" /></div>
+            <div class="tile tile--wide"><img class="media-fill" src="media/sunset-rocks-800.webp" srcset="media/sunset-rocks-800.webp 800w, media/sunset-rocks-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="Atardecer sobre agujas de roca y álamos" loading="lazy" decoding="async" /></div>
+            <div class="tile tile--wide"><img class="media-fill" src="media/valley-800.webp" srcset="media/valley-800.webp 800w, media/valley-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="Valle con bosque y lago entre montañas" loading="lazy" decoding="async" /></div>
+            <div class="tile tile--wide"><img class="media-fill" src="media/cave-boulder-800.webp" srcset="media/cave-boulder-800.webp 800w, media/cave-boulder-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="Boulder en una cueva con crashpads" loading="lazy" decoding="async" /></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section subscribe" id="contacto" aria-labelledby="contacto-title">
+        <div class="wrap subscribe-inner">
+          <div>
+            <h2 id="contacto-title">Queremos ayudarte a construir el camino</h2>
+            <p>
+              No importa cuál sea tu búsqueda. Dejanos tu correo y te contamos
+              las próximas salidas, clínicas y programas.
+            </p>
+          </div>
+          <form class="form" action="#" method="post">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required />
+            <button class="button" type="submit">Suscribirme</button>
+            <a class="button button--ghost" href="https://www.instagram.com/likken.climb/" rel="noopener noreferrer">Escribinos por Instagram</a>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="logo" href="#inicio"><img class="logotipo" src="media/logotipo-paper.svg" alt="LIKKEN" width="2467" height="716" /></a>
+          <p class="footer-note">Habitar la roca. Escalada, viajes y comunidad.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#ofrece">Qué ofrece</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#creemos">Creemos</a></li>
+          <li><a href="https://www.instagram.com/likken.climb/" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      const menu = document.getElementById("menu");
+      const toggle = document.querySelector(".menu-toggle");
+      const close = document.querySelector(".menu-close");
+
+      function setMenu(open) {
+        menu.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+
+      toggle.addEventListener("click", () => setMenu(true));
+      close.addEventListener("click", () => setMenu(false));
+      menu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setMenu(false);
+      });
+    </script>
+    <script>
+      document.querySelectorAll("video[data-autoplay]").forEach((video) => {
+        const button = document.querySelector(`[data-video-toggle="${video.id}"]`);
+        const setLabel = () => {
+          if (button) button.textContent = video.paused ? "Reproducir video" : "Pausar video";
+        };
+        video.addEventListener("play", setLabel);
+        video.addEventListener("pause", setLabel);
+        if (button) button.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(setLabel);
+        setLabel();
+      });
+    </script>
+    <script
+      src="vendor/web-mock-editor-2.5.1.js"
+      data-page="likken-mock-1"
+      data-exclude=".logo, .logotipo, .header-icons, .footer-brand, .whatsapp"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shop — LIKKEN</title>
+    <link rel="icon" type="image/svg+xml" href="media/isotipo-accent.svg" />
+    <meta name="description" content="Indumentaria, accesorios y experiencias LIKKEN." />
+    <meta property="og:title" content="Shop — LIKKEN" />
+    <meta property="og:description" content="Indumentaria, accesorios y experiencias LIKKEN." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@300;400;700&family=Roboto+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  <style data-lk-theme>
+*, *::before, *::after { font-family: "Courier New", Courier, Menlo, monospace !important; }
+.wme-font, label[for="title-font"], label[for="text-font"], #title-font, #text-font { display: none !important; }
+</style><script data-lk-theme>
+(() => {
+  const native = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "font");
+  Object.defineProperty(CanvasRenderingContext2D.prototype, "font", {
+    ...native,
+    set(value) {
+      native.set.call(this, String(value).replace(/(d(?:px|pt|em|rem))(/S+)?s.*$/, '$1$2 "Courier New", Courier, Menlo, monospace'));
+    },
+  });
+})();
+</script></head>
+  <body>
+    <p class="announcement">Muy pronto · Salidas, clínicas y programas 2026</p>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="index.html" aria-label="LIKKEN, ir al inicio"><img class="logotipo" src="media/logotipo-ink.svg" alt="LIKKEN" width="2467" height="716" /></a>
+        <nav class="header-nav" aria-label="Principal">
+          <ul class="nav">
+            <li><a href="entrenamiento.html">Entrenamiento</a></li>
+            <li><a href="shop.html" aria-current="page">Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+        <a class="header-social" href="https://www.instagram.com/likken.climb/" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <img class="media-fill" src="media/crashpad-ridge-800.webp" srcset="media/crashpad-ridge-800.webp 800w, media/crashpad-ridge-1600.webp 1600w" sizes="100vw" alt="Persona cargando un crashpad por la montaña" fetchpriority="high" />
+        <div class="shade"></div>
+        <div class="wrap">
+          <p class="eyebrow">Indumentaria · Accesorios · Experiencias</p>
+          <h1>Sh<span>op</span></h1>
+          <p class="lead">Pensado para quienes habitan la roca. Productos de ejemplo, precios a definir.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="catalogo-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="catalogo-title">Catálogo</h2>
+            <p class="eyebrow">8 productos de ejemplo</p>
+          </div>
+          <ul class="chips" aria-label="Filtros">
+            <li><a class="chip" href="#catalogo-title" aria-current="true">Todo</a></li>
+            <li><a class="chip" href="#catalogo-title">Indumentaria</a></li>
+            <li><a class="chip" href="#catalogo-title">Accesorios</a></li>
+            <li><a class="chip" href="#catalogo-title">Experiencias</a></li>
+          </ul>
+          <ul class="product-grid">
+            <li>
+              <a class="product" href="#catalogo-title">
+              <div class="product-art">
+                <img class="media-fill" src="media/boulder-spot-800.webp" srcset="media/boulder-spot-800.webp 800w, media/boulder-spot-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Boulder con compañeros/as haciendo spot" loading="lazy" decoding="async" />
+              </div>
+                <h3>Remera</h3>
+                <p>Indumentaria</p>
+                <p class="price">$ 00.000</p>
+              </a>
+            </li>
+            <li>
+              <a class="product" href="#catalogo-title">
+              <div class="product-art product-art--accent">
+                <img class="media-fill" src="media/crashpad-forest-800.webp" srcset="media/crashpad-forest-800.webp 800w, media/crashpad-forest-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Caminata con crashpad por el bosque" loading="lazy" decoding="async" />
+              </div>
+                <h3>Buzo</h3>
+                <p>Indumentaria</p>
+                <p class="price">$ 00.000</p>
+              </a>
+            </li>
+            <li>
+              <a class="product" href="#catalogo-title">
+              <div class="product-art">
+                <img class="media-fill" src="media/belay-ropes-800.webp" srcset="media/belay-ropes-800.webp 800w, media/belay-ropes-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Cuerdas y material de escalada" loading="lazy" decoding="async" />
+              </div>
+                <h3>Chalk bag</h3>
+                <p>Accesorios</p>
+                <p class="price">$ 00.000</p>
+              </a>
+            </li>
+            <li>
+              <a class="product" href="#catalogo-title">
+              <div class="product-art product-art--paper">
+                <img class="media-fill" src="media/belay-trees-800.webp" srcset="media/belay-trees-800.webp 800w, media/belay-trees-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Escalador asegurando en la pared" loading="lazy" decoding="async" />
+              </div>
+                <h3>Cinturón</h3>
+                <p>Accesorios</p>
+                <p class="price">$ 00.000</p>
+              </a>
+            </li>
+            <li>
+              <a class="product" href="#catalogo-title">
+              <div class="product-art">
+                <img class="media-fill" src="media/slab-sky-800.webp" srcset="media/slab-sky-800.webp 800w, media/slab-sky-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Escalador en una placa contra el cielo" loading="lazy" decoding="async" />
+              </div>
+                <h3>Gorra</h3>
+                <p>Indumentaria</p>
+                <p class="price">$ 00.000</p>
+              </a>
+            </li>
+            <li>
+              <a class="product" href="#catalogo-title">
+              <div class="product-art product-art--accent">
+                <img class="media-fill" src="media/cave-boulder-800.webp" srcset="media/cave-boulder-800.webp 800w, media/cave-boulder-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Boulder en una cueva" loading="lazy" decoding="async" />
+              </div>
+                <h3>Cepillo</h3>
+                <p>Accesorios</p>
+                <p class="price">$ 00.000</p>
+              </a>
+            </li>
+            <li>
+              <a class="product" href="#catalogo-title">
+              <div class="product-art">
+                <img class="media-fill" src="media/wall-climber-800.webp" srcset="media/wall-climber-800.webp 800w, media/wall-climber-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Escaladora en una pared de roca" loading="lazy" decoding="async" />
+              </div>
+                <h3>Clínica de técnica</h3>
+                <p>Experiencias</p>
+                <p class="price">$ 00.000</p>
+              </a>
+            </li>
+            <li>
+              <a class="product" href="#catalogo-title">
+              <div class="product-art product-art--paper">
+                <img class="media-fill" src="media/boulder-view-800.webp" srcset="media/boulder-view-800.webp 800w, media/boulder-view-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Bloque de granito con vista a un lago" loading="lazy" decoding="async" />
+              </div>
+                <h3>Salida a la roca</h3>
+                <p>Experiencias</p>
+                <p class="price">$ 00.000</p>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section newsletter" id="contacto" aria-labelledby="contacto-title">
+        <div class="wrap newsletter-inner">
+          <div>
+            <h2 id="contacto-title">Queremos ayudarte a construir el camino</h2>
+            <p>
+              No importa cuál sea tu búsqueda. Dejanos tu correo y te contamos
+              las próximas salidas, clínicas y programas.
+            </p>
+          </div>
+          <form class="form" action="#" method="post">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required />
+            <button class="button button--dark" type="submit">Suscribirme</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="logo" href="index.html"><img class="logotipo" src="media/logotipo-paper.svg" alt="LIKKEN" width="2467" height="716" /></a>
+            <p class="footer-tagline">
+              Habitar la roca. Entrenamiento, viajes y comunidad de escalada.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Explorar</h3>
+            <ul>
+              <li><a href="entrenamiento.html">Entrenamiento</a></li>
+              <li><a href="shop.html">Shop</a></li>
+              <li><a href="blog.html">Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Seguinos</h3>
+            <ul>
+              <li><a href="https://www.instagram.com/likken.climb/" rel="noopener noreferrer">Instagram</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Legal</h3>
+            <ul>
+              <li><a href="index.html">Privacidad</a></li>
+              <li><a href="index.html">Términos</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="footer-note">© 2026 LIKKEN. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+    <script
+      src="vendor/web-mock-editor-2.5.1.js"
+      data-page="likken-mock-2"
+      data-exclude=".logo, .logotipo, .header-icons, .footer-brand, .whatsapp"
+    ></script>
+  </body>
+</html>

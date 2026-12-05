@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LIKKEN — Comunidad de escalada</title>
+    <link rel="icon" type="image/svg+xml" href="media/isotipo-accent.svg" />
+    <meta
+      name="description"
+      content="Sumate a la comunidad LIKKEN: salidas a la roca, entrenamientos, planificaciones y descuentos en rock trips."
+    />
+    <meta property="og:title" content="LIKKEN — Comunidad de escalada" />
+    <meta property="og:description" content="Salidas, entrenamientos, planificaciones y descuentos en rock trips. Habitar la roca." />
+    <meta property="og:image" content="media/crag-group-1600.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@300;400;500;700;800&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="header.css" />
+    <script>document.documentElement.classList.add("js");</script>
+  <style data-lk-theme>
+*, *::before, *::after { font-family: "Courier New", Courier, Menlo, monospace !important; }
+.wme-font, label[for="title-font"], label[for="text-font"], #title-font, #text-font { display: none !important; }
+</style><script data-lk-theme>
+(() => {
+  const native = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "font");
+  Object.defineProperty(CanvasRenderingContext2D.prototype, "font", {
+    ...native,
+    set(value) {
+      native.set.call(this, String(value).replace(/(d(?:px|pt|em|rem))(/S+)?s.*$/, '$1$2 "Courier New", Courier, Menlo, monospace'));
+    },
+  });
+})();
+</script></head>
+  <body>
+    <svg class="clip-shapes" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="boulder-facetado" clipPathUnits="objectBoundingBox"><path d="M0.04,0.96 L0.08,0.56 Q0.1,0.46 0.18,0.4 L0.4,0.16 Q0.46,0.1 0.56,0.1 L0.8,0.14 Q0.9,0.16 0.93,0.26 L0.98,0.62 Q0.99,0.8 0.95,0.96 Z" /></clipPath>
+      </defs>
+    </svg>
+    <header class="site-header" data-sticky-header inert>
+      <div class="site-header-row">
+        <a class="site-header-logo" href="index.html" aria-label="LIKKEN, ir al inicio">
+          <img class="logotipo" src="media/logotipo-ink.svg" alt="" width="2467" height="716" />
+        </a>
+        <nav class="site-header-nav" aria-label="Principal">
+          <a href="index.html" aria-current="page">Inicio</a>
+          <a href="blog.html">Blog</a>
+        </nav>
+        <a class="site-header-cta" href="index.html#planes">Sumate</a>
+      </div>
+    </header>
+
+    <div class="hero" id="inicio">
+      <video class="hero-media" id="hero-video" muted loop playsinline preload="metadata" poster="media/valley-poster.webp" data-autoplay>
+        <source src="media/valley.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <a class="hero-logo reveal" href="#inicio" aria-label="LIKKEN, ir al inicio">
+          <img class="logotipo" src="media/logotipo-paper.svg" alt="LIKKEN" width="2467" height="716" />
+        </a>
+        <h1 class="hero-title reveal">Habitar la roca</h1>
+        <nav class="hero-nav reveal" aria-label="Páginas">
+          <a href="index.html" aria-current="page">Inicio</a>
+          <a href="blog.html">Blog</a>
+        </nav>
+      </div>
+      <button class="video-toggle" type="button" data-video-toggle="hero-video">Pausar video</button>
+    </div>
+
+    <main>
+      <section class="split" id="nosotros" aria-labelledby="nosotros-title">
+        <div class="split-copy reveal">
+          <p class="eyebrow">Nosotros</p>
+          <h2 id="nosotros-title">Escalar no es solamente ascender</h2>
+          <p>
+            Es una forma de habitar el mundo. LIKKEN es un proyecto de entrenamiento,
+            viajes y experiencias de escalada pensado para acompañar a personas con
+            intereses y objetivos diversos.
+          </p>
+          <a class="text-link" href="#creemos">Saber más</a>
+        </div>
+        <figure class="blob blob--rock reveal reveal--right">
+          <img src="media/crag-group-800.webp" srcset="media/crag-group-800.webp 800w, media/crag-group-1600.webp 1600w" sizes="(min-width: 52rem) 45vw, 100vw" alt="Grupo de escaladores/as al pie de la pared" loading="lazy" decoding="async" />
+        </figure>
+      </section>
+
+      <section class="split split--reverse" id="comunidad" aria-labelledby="comunidad-title">
+        <div class="split-copy reveal">
+          <p class="eyebrow">Comunidad</p>
+          <h2 id="comunidad-title">Formá parte de la comunidad</h2>
+          <p>
+            Un espacio donde aprender, intercambiar conocimientos, generar vínculos y
+            crecer junto a otras personas que comparten la misma pasión.
+          </p>
+          <a class="text-link" href="#planes">Ver planes</a>
+        </div>
+        <figure class="blob blob--arch reveal reveal--left">
+          <img src="media/belay-trees-800.webp" srcset="media/belay-trees-800.webp 800w, media/belay-trees-1600.webp 1600w" sizes="(min-width: 52rem) 45vw, 100vw" alt="Escalador asegurando a su compañero en la pared" loading="lazy" decoding="async" />
+        </figure>
+      </section>
+
+      <section class="section section--deep" id="beneficios" aria-labelledby="beneficios-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Qué incluye</p>
+            <h2 id="beneficios-title">Una suscripción, cuatro formas de estar en la roca</h2>
+          </div>
+          <ul class="benefits" data-wme-layout="grilla" data-wme-layouts="grilla tira carrusel lista" data-wme-layout-id="beneficios">
+            <li class="benefit reveal" data-wme-item>
+              <img data-wme-media src="media/boulder-yellow-800.webp" alt="Escalador en un bloque de granito con crashpads" loading="lazy" decoding="async" />
+              <div class="benefit-text" data-wme-text>
+                <p class="benefit-number">01</p>
+                <h3>Salidas</h3>
+                <p>Sumate a las salidas grupales a la roca: boulder, deportiva y días de escalada compartidos.</p>
+              </div>
+            </li>
+            <li class="benefit reveal" data-wme-item>
+              <img data-wme-media src="media/overhang-800.webp" alt="Escaladora en un desplome" loading="lazy" decoding="async" />
+              <div class="benefit-text" data-wme-text>
+                <p class="benefit-number">02</p>
+                <h3>Entrenamientos</h3>
+                <p>Sesiones presenciales y online para ganar fuerza, técnica y confianza, a tu ritmo.</p>
+              </div>
+            </li>
+            <li class="benefit reveal" data-wme-item>
+              <img data-wme-media src="media/slab-sky-800.webp" alt="Escalador en una placa de roca contra el cielo" loading="lazy" decoding="async" />
+              <div class="benefit-text" data-wme-text>
+                <p class="benefit-number">03</p>
+                <h3>Planificaciones</h3>
+                <p>Un plan construido en conjunto, con seguimiento y objetivos que se ajustan a tu proceso.</p>
+              </div>
+            </li>
+            <li class="benefit reveal" data-wme-item>
+              <img data-wme-media src="media/van-800.webp" alt="Camioneta y crashpads antes de un viaje" loading="lazy" decoding="async" />
+              <div class="benefit-text" data-wme-text>
+                <p class="benefit-number">04</p>
+                <h3>Descuentos en rock trips</h3>
+                <p>Precio preferencial en viajes nacionales e internacionales y prioridad en los cupos.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="planes" aria-labelledby="planes-title">
+        <div class="wrap">
+          <div class="section-head section-head--center reveal">
+            <p class="eyebrow">Planes</p>
+            <h2 id="planes-title">Elegí tu plan</h2>
+            <p class="note">Precios y beneficios de ejemplo.</p>
+          </div>
+          <div class="plans">
+            <article class="plan reveal" aria-labelledby="plan-comunidad">
+              <p class="plan-tag">Plan</p>
+              <h3 id="plan-comunidad">Comunidad</h3>
+              <p class="plan-price"><span>$ 00.000</span> / mes</p>
+              <ul class="plan-list">
+                <li>Acceso a las salidas grupales a la roca.</li>
+                <li>Newsletter con agenda de salidas, clínicas y viajes.</li>
+                <li>10% de descuento en rock trips.</li>
+                <li>Grupo de la comunidad para coordinar y compartir betas.</li>
+              </ul>
+              <a class="button" href="#" data-plan="Comunidad">Suscribirme</a>
+            </article>
+            <article class="plan plan--featured reveal" aria-labelledby="plan-ruta">
+              <p class="plan-tag">Plan</p>
+              <h3 id="plan-ruta">Compañero/a de ruta</h3>
+              <p class="plan-price"><span>$ 00.000</span> / mes</p>
+              <ul class="plan-list">
+                <li>Todo lo del plan Comunidad.</li>
+                <li>Entrenamientos semanales, presenciales u online.</li>
+                <li>Planificación personalizada con seguimiento mensual.</li>
+                <li>20% de descuento y prioridad de cupo en rock trips.</li>
+              </ul>
+              <a class="button button--accent" href="#" data-plan="Compañero/a de ruta">Suscribirme</a>
+            </article>
+          </div>
+          <p class="plans-foot reveal">Cupos limitados en salidas y viajes. Podés cambiar de plan o darte de baja cuando quieras.</p>
+        </div>
+      </section>
+
+      <section class="split" id="creemos" aria-labelledby="creemos-title">
+        <div class="split-copy reveal">
+          <p class="eyebrow">¿Por qué ser parte?</p>
+          <h2 id="creemos-title">Creemos que la comunidad hace mejores escaladores/as</h2>
+          <p>
+            Como los líquenes, creemos que crecer es posible gracias a los vínculos.
+            Ningún proceso ocurre completamente en soledad: aprendemos de quienes nos
+            enseñan, de quienes comparten una cuerda, un mate, una beta, un boulder en el
+            muro, un viaje o una conversación al pie de la roca.
+          </p>
+          <div class="faq">
+            <details>
+              <summary>¿Necesito experiencia para sumarme?</summary>
+              <p>No. Hay salidas y entrenamientos para quienes recién empiezan y para quienes ya escalan.</p>
+            </details>
+            <details>
+              <summary>¿Cómo me anoto a una salida?</summary>
+              <p>Cada mes compartimos la agenda en el grupo de la comunidad y reservás tu lugar desde ahí.</p>
+            </details>
+            <details>
+              <summary>¿Puedo darme de baja?</summary>
+              <p>Sí, cuando quieras. La suscripción es mensual y no tiene permanencia mínima.</p>
+            </details>
+          </div>
+        </div>
+        <figure class="blob blob--pebble reveal reveal--right">
+          <img src="media/wall-pines-800.webp" srcset="media/wall-pines-800.webp 800w, media/wall-pines-1600.webp 1600w" sizes="(min-width: 52rem) 45vw, 100vw" alt="Pared de roca entre pinos" loading="lazy" decoding="async" />
+        </figure>
+      </section>
+
+      <section class="section section--tight" id="salidas" aria-labelledby="salidas-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Salidas</p>
+            <h2 id="salidas-title">Días de roca compartidos</h2>
+          </div>
+          <div class="gallery" data-wme-layout="mosaico" data-wme-layouts="mosaico carrusel tira grilla" data-wme-layout-id="salidas">
+            <figure class="reveal" data-wme-item><img data-wme-media src="media/boulder-view-800.webp" alt="Boulder con vista al valle" loading="lazy" decoding="async" /></figure>
+            <figure class="reveal" data-wme-item><img data-wme-media src="media/crashpad-forest-800.webp" alt="Crashpads en el bosque" loading="lazy" decoding="async" /></figure>
+            <figure class="reveal" data-wme-item><img data-wme-media src="media/wall-climber-800.webp" alt="Escaladora en una pared de roca" loading="lazy" decoding="async" /></figure>
+            <figure class="reveal" data-wme-item><img data-wme-media src="media/lake-spires-800.webp" alt="Lago de montaña con agujas de roca" loading="lazy" decoding="async" /></figure>
+            <figure class="reveal" data-wme-item><img data-wme-media src="media/cave-boulder-800.webp" alt="Boulder dentro de una cueva" loading="lazy" decoding="async" /></figure>
+            <figure class="reveal" data-wme-item><img data-wme-media src="media/sunset-rocks-800.webp" alt="Rocas al atardecer" loading="lazy" decoding="async" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Salidas</span><span>Entrenamientos</span><span>Planificaciones</span><span>Rock trips</span><span>Comunidad</span>
+          <span>Salidas</span><span>Entrenamientos</span><span>Planificaciones</span><span>Rock trips</span><span>Comunidad</span>
+        </div>
+      </div>
+
+      <section class="split split--reverse" id="contacto" aria-labelledby="contacto-title">
+        <div class="split-copy reveal">
+          <p class="eyebrow">Contacto</p>
+          <h2 id="contacto-title">Hablemos</h2>
+          <p>
+            No importa cuál sea tu búsqueda. Queremos ayudarte a construir el camino.
+            Escribinos y coordinamos el próximo paso.
+          </p>
+          <a class="text-link" href="#" data-whatsapp>Escribinos</a>
+        </div>
+        <figure class="boulder boulder--feature reveal reveal--left">
+          <div class="boulder-clip boulder-clip--facetado">
+            <img src="media/forest-sun-800.webp" srcset="media/forest-sun-800.webp 800w, media/forest-sun-1600.webp 1600w" sizes="(min-width: 52rem) 45vw, 100vw" alt="Sol entre los árboles del bosque" loading="lazy" decoding="async" />
+          </div>
+        </figure>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p class="footer-brand"><img class="logotipo" src="media/logotipo-paper.svg" alt="LIKKEN" width="2467" height="716" /><span>Habitar la roca</span></p>
+        <nav class="footer-nav" aria-label="Pie de página">
+          <a href="index.html#nosotros">Nosotros</a>
+          <a href="index.html#planes">Planes</a>
+          <a href="index.html#contacto">Contacto</a>
+          <a href="blog.html">Blog</a>
+          <a href="https://www.instagram.com/likken.climb" rel="noopener noreferrer">@likken.climb</a>
+        </nav>
+        <p class="footer-note">© 2026 LIKKEN</p>
+      </div>
+    </footer>
+
+    <script src="site.js"></script>
+    <script
+      src="vendor/web-mock-editor-2.6.0.js"
+      data-page="likken-mock-9"
+      data-exclude=".logotipo"
+    ></script>
+  </body>
+</html>

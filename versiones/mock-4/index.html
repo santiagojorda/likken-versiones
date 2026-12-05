@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LIKKEN — Comunidad de escalada</title>
+    <link rel="icon" type="image/svg+xml" href="media/isotipo-accent.svg" />
+    <meta
+      name="description"
+      content="Una red comunitaria de escalada: personas que entrenan juntas, viajan juntas, se aseguran unas a otras y comparten conocimiento."
+    />
+    <meta property="og:title" content="LIKKEN — Comunidad de escalada" />
+    <meta property="og:description" content="Entrenar, viajar y compartir la escalada en comunidad." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@300;400;700&family=Roboto+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  <style data-lk-theme>
+*, *::before, *::after { font-family: "Courier New", Courier, Menlo, monospace !important; }
+.wme-font, label[for="title-font"], label[for="text-font"], #title-font, #text-font { display: none !important; }
+</style><script data-lk-theme>
+(() => {
+  const native = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "font");
+  Object.defineProperty(CanvasRenderingContext2D.prototype, "font", {
+    ...native,
+    set(value) {
+      native.set.call(this, String(value).replace(/(d(?:px|pt|em|rem))(/S+)?s.*$/, '$1$2 "Courier New", Courier, Menlo, monospace'));
+    },
+  });
+})();
+</script></head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="index.html" aria-label="LIKKEN, ir al inicio"><img class="logotipo" src="media/logotipo-ink.svg" alt="LIKKEN" width="2467" height="716" /></a>
+        <nav aria-label="Principal">
+          <ul class="nav">
+            <li><a href="entrenamiento.html">Entrenamiento</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <p class="eyebrow">La filosofía de LIKKEN</p>
+          <h1 id="hero-title">
+            <span class="line">La escalada también es incertidumbre.</span>
+            <span class="line line--muted">Frustración. Miedo.</span>
+            <span class="line">Es tierra, piel maltrecha, frío, calor,</span>
+            <span class="line line--accent">espera, paciencia.</span>
+          </h1>
+          <div class="hero-foot">
+            <p>
+              LIKKEN no busca representar una versión idealizada de la escalada.
+              Abraza esa experiencia completa, sin separar el deporte de la vida
+              cotidiana.
+            </p>
+            <a class="button" href="#sumate">Sumate a la comunidad</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Entrenar</span><span>Viajar</span><span>Compartir</span><span>Contemplar</span><span>Frustrarse</span><span>Volver a intentar</span><span>Celebrar</span>
+          <span>Entrenar</span><span>Viajar</span><span>Compartir</span><span>Contemplar</span><span>Frustrarse</span><span>Volver a intentar</span><span>Celebrar</span>
+        </div>
+      </div>
+
+      <section class="film" aria-label="Video de la comunidad LIKKEN">
+        <video class="media-fill" id="film-video" muted loop playsinline preload="metadata" poster="media/crag-group-poster.webp" data-autoplay>
+          <source src="media/crag-group.mp4" type="video/mp4" />
+        </video>
+        <button class="video-toggle" type="button" data-video-toggle="film-video">Pausar video</button>
+      </section>
+
+      <section class="section" aria-labelledby="liquen-title">
+        <div class="wrap lichen">
+          <div class="lichen-art" aria-hidden="true">
+            <svg viewBox="0 0 320 240">
+              <circle class="lichen-a" cx="120" cy="120" r="90" />
+              <circle class="lichen-b" cx="200" cy="120" r="90" />
+              <text x="72" y="125">Hongo</text>
+              <text x="248" y="125">Alga</text>
+              <text class="lichen-mid" x="160" y="125">✺</text>
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">¿Por qué LIKKEN?</p>
+            <h2 id="liquen-title">No es un organismo solo.</h2>
+            <div class="prose">
+              <p>
+                Un líquen es la convivencia entre un hongo y un alga. Trasladado
+                al universo de la escalada es <strong>cooperación, adaptación,
+                intercambio y crecimiento conjunto.</strong>
+              </p>
+              <p>Funcionan en solitario, pero necesitan de la red.</p>
+            </div>
+            <ul class="tags">
+              <li>Personas que entrenan juntas</li>
+              <li>Viajan juntas</li>
+              <li>Se aseguran unas a otras</li>
+              <li>Comparten conocimiento</li>
+            </ul>
+          </div>
+        </div>
+        <div class="wrap">
+          <ul class="strip">
+            <li><img class="strip-img" src="media/cave-boulder-800.webp" srcset="media/cave-boulder-800.webp 800w, media/cave-boulder-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" alt="Escalador en un boulder de cueva con crashpads" loading="lazy" decoding="async" /><span>Entrenan juntas</span></li>
+            <li><img class="strip-img" src="media/belay-trees-800.webp" srcset="media/belay-trees-800.webp 800w, media/belay-trees-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" alt="Escalador asegurando a su compañero en la pared" loading="lazy" decoding="async" /><span>Se aseguran unas a otras</span></li>
+            <li><img class="strip-img" src="media/van-800.webp" srcset="media/van-800.webp 800w, media/van-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" alt="Personas con crashpads junto a una camioneta" loading="lazy" decoding="async" /><span>Viajan juntas</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section--deep" aria-labelledby="pilares-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="pilares-title">Pilares</h2>
+            <p class="eyebrow">Lo que nos mueve</p>
+          </div>
+          <ul class="pillars">
+            <li><span>01</span><h3>Naturaleza</h3><p>Habitar la roca con respeto, preservación y curiosidad.</p></li>
+            <li><span>02</span><h3>Movimiento</h3><p>El cuerpo como herramienta para conocer el mundo.</p></li>
+            <li><span>03</span><h3>Proceso</h3><p>Valorar el tiempo que lleva aprender. Entender que el crecimiento no es lineal.</p></li>
+            <li><span>04</span><h3>Exploración</h3><p>Viajar, descubrir lugares, leer el paisaje.</p></li>
+            <li><span>05</span><h3>Comunidad</h3><p>Aprender junto a otras personas. Compartir experiencias. Construir vínculos.</p></li>
+            <li><span>06</span><h3>Observación</h3><p>Mirar antes de actuar. Leer la roca, el cuerpo y el entorno.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="salidas-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="salidas-title">Próximas salidas</h2>
+            <p class="eyebrow">Fechas de ejemplo</p>
+          </div>
+          <ul class="events">
+            <li>
+              <a href="#sumate">
+                <span class="event-date">00<small>Oct</small></span>
+                <span class="event-info"><strong>Día de boulder en la roca</strong><span>Salida · Todos los niveles</span></span>
+                <span class="event-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sumate">
+                <span class="event-date">00<small>Nov</small></span>
+                <span class="event-info"><strong>Clínica de lectura de vías</strong><span>Clínica · Intermedio</span></span>
+                <span class="event-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sumate">
+                <span class="event-date">00<small>Dic</small></span>
+                <span class="event-info"><strong>Rock trip de fin de año</strong><span>Viaje · 5 días</span></span>
+                <span class="event-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="join" id="sumate" aria-labelledby="sumate-title">
+        <img class="media-fill" src="media/boulder-view-800.webp" srcset="media/boulder-view-800.webp 800w, media/boulder-view-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" />
+        <div class="shade"></div>
+        <div class="wrap">
+          <h2 id="sumate-title">No importa cuál sea tu búsqueda. Queremos ayudarte a construir el camino.</h2>
+          <div class="join-actions">
+            <a class="button button--paper" href="https://www.instagram.com/likken.climb/" rel="noopener noreferrer">Instagram</a>
+            <a class="button button--outline" href="https://wa.me/?text=Hola%20LIKKEN%2C%20quiero%20sumarme" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p class="footer-brand"><img class="logotipo" src="media/logotipo-paper.svg" alt="LIKKEN" width="2467" height="716" />© 2026 · Habitar la roca</p>
+        <a href="https://www.instagram.com/likken.climb/" rel="noopener noreferrer">@likken.climb</a>
+      </div>
+    </footer>
+    <script>
+      document.querySelectorAll("video[data-autoplay]").forEach((video) => {
+        const button = document.querySelector(`[data-video-toggle="${video.id}"]`);
+        const setLabel = () => {
+          if (button) button.textContent = video.paused ? "Reproducir video" : "Pausar video";
+        };
+        video.addEventListener("play", setLabel);
+        video.addEventListener("pause", setLabel);
+        if (button) button.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(setLabel);
+        setLabel();
+      });
+    </script>
+    <script
+      src="vendor/web-mock-editor-2.5.1.js"
+      data-page="likken-mock-4"
+      data-exclude=".logo, .logotipo, .header-icons, .footer-brand, .whatsapp"
+    ></script>
+  </body>
+</html>

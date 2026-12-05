@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LIKKEN — Habitar la roca</title>
+    <link rel="icon" type="image/svg+xml" href="media/isotipo-accent.svg" />
+    <meta
+      name="description"
+      content="Proyecto de entrenamiento, viajes y experiencias de escalada pensado para acompañar a personas con intereses y objetivos diversos."
+    />
+    <meta property="og:title" content="LIKKEN — Habitar la roca" />
+    <meta property="og:description" content="Entrenamiento, viajes y comunidad de escalada." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@300;400;700&family=Roboto+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  <style data-lk-theme>
+*, *::before, *::after { font-family: "Courier New", Courier, Menlo, monospace !important; }
+.wme-font, label[for="title-font"], label[for="text-font"], #title-font, #text-font { display: none !important; }
+</style><script data-lk-theme>
+(() => {
+  const native = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "font");
+  Object.defineProperty(CanvasRenderingContext2D.prototype, "font", {
+    ...native,
+    set(value) {
+      native.set.call(this, String(value).replace(/(d(?:px|pt|em|rem))(/S+)?s.*$/, '$1$2 "Courier New", Courier, Menlo, monospace'));
+    },
+  });
+})();
+</script></head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="index.html" aria-label="LIKKEN, ir al inicio"><img class="logotipo" src="media/logotipo-ink.svg" alt="LIKKEN" width="2467" height="716" /></a>
+        <nav aria-label="Principal">
+          <ul class="nav">
+            <li><a href="entrenamiento.html">Entrenamiento</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="eyebrow">Entrenamiento · Viajes · Comunidad</p>
+            <h1>
+              Escalar no es solamente ascender. Es una forma de
+              <strong>habitar el mundo.</strong>
+            </h1>
+            <a class="button" href="#entrenamiento">Conocé cómo te acompañamos</a>
+          </div>
+          <figure class="hero-art">
+            <video class="media-fill" id="hero-video" muted loop playsinline preload="metadata" poster="media/overhang-poster.webp" data-autoplay>
+          <source src="media/overhang.mp4" type="video/mp4" />
+        </video>
+            <button class="video-toggle" type="button" data-video-toggle="hero-video">Pausar video</button>
+            <figcaption>Escalada en desplome</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="hola-title">
+        <div class="wrap row">
+          <p class="row-label">01 — Hola</p>
+          <div class="row-body">
+            <h2 id="hola-title">Hola, somos LIKKEN.</h2>
+            <div class="prose">
+              <p>
+                Escalar no es solamente llegar arriba. Es aprender a leer la roca.
+                Es aprender a leer el propio cuerpo. Encontrar líneas donde antes
+                parecía no haber ninguna.
+              </p>
+              <p>
+                Como los líquenes, creemos que crecer es posible gracias a los
+                vínculos. Ningún proceso ocurre completamente en soledad:
+                aprendemos de quienes nos enseñan, de quienes comparten una cuerda,
+                un mate, una beta, un boulder en el muro, un viaje o una
+                conversación al pie de la roca.
+              </p>
+              <p>
+                Por eso LIKKEN busca ser más que un espacio de entrenamiento.
+                Quiere convertirse en un/a compañero/a de ruta.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <figure class="plate">
+          <img class="plate-img" src="media/lake-spires-800.webp" srcset="media/lake-spires-800.webp 800w, media/lake-spires-1600.webp 1600w" sizes="100vw" alt="Lago de montaña con agujas de roca y kayaks" loading="lazy" decoding="async" />
+          <figcaption>Viajar no es consumir lugares, sino habitarlos.</figcaption>
+        </figure>
+      </div>
+
+      <section class="section" id="entrenamiento" aria-labelledby="entrenamiento-title">
+        <div class="wrap row">
+          <p class="row-label">02 — Entrenamiento</p>
+          <div class="row-body">
+            <h2 id="entrenamiento-title">Tu recorrido, en tres pasos.</h2>
+            <ol class="steps">
+              <li>
+                <span class="step-number">01</span>
+                <h3>Conversamos</h3>
+                <p>Escuchamos tu búsqueda: destrabar un proyecto, mejorar tu técnica o simplemente empezar.</p>
+              </li>
+              <li>
+                <span class="step-number">02</span>
+                <h3>Armamos tu plan</h3>
+                <p>Presencial u online, con objetivos construidos en conjunto.</p>
+              </li>
+              <li>
+                <span class="step-number">03</span>
+                <h3>Te acompañamos</h3>
+                <p>Seguimiento personalizado, entendiendo que el crecimiento no es lineal.</p>
+              </li>
+            </ol>
+            <a class="button" href="entrenamiento.html">Preparar mi plan</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="lecturas-title">
+        <div class="wrap row">
+          <p class="row-label">03 — Lecturas</p>
+          <div class="row-body">
+            <h2 id="lecturas-title">Lo que venimos pensando.</h2>
+            <ul class="reads">
+              <li>
+                <a href="blog.html">
+                  <img class="read-thumb" src="media/wall-climber-800.webp" srcset="media/wall-climber-800.webp 800w, media/wall-climber-1600.webp 1600w" sizes="4.5rem" alt="" loading="lazy" decoding="async" />
+                  <span class="read-date">Sep 2026</span>
+                  <span class="read-title">Aprender a leer la roca</span>
+                  <span class="read-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="blog.html">
+                  <img class="read-thumb" src="media/sunset-rocks-800.webp" srcset="media/sunset-rocks-800.webp 800w, media/sunset-rocks-1600.webp 1600w" sizes="4.5rem" alt="" loading="lazy" decoding="async" />
+                  <span class="read-date">Ago 2026</span>
+                  <span class="read-title">Descansar también forma parte del entrenamiento</span>
+                  <span class="read-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="blog.html">
+                  <img class="read-thumb" src="media/road-800.webp" srcset="media/road-800.webp 800w, media/road-1600.webp 1600w" sizes="4.5rem" alt="" loading="lazy" decoding="async" />
+                  <span class="read-date">Jul 2026</span>
+                  <span class="read-title">Viajar cientos de kilómetros para intentar una sola vez</span>
+                  <span class="read-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="blog.html">
+                  <img class="read-thumb" src="media/cave-boulder-800.webp" srcset="media/cave-boulder-800.webp 800w, media/cave-boulder-1600.webp 1600w" sizes="4.5rem" alt="" loading="lazy" decoding="async" />
+                  <span class="read-date">Jun 2026</span>
+                  <span class="read-title">Entrenar también es jugar</span>
+                  <span class="read-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="biblioteca-title">
+        <div class="wrap row">
+          <p class="row-label">04 — Biblioteca</p>
+          <div class="row-body">
+            <h2 id="biblioteca-title">Biblioteca compartida.</h2>
+            <p class="lead">El conocimiento se construye compartiendo. Esto es lo que nos acompaña entre sesión y sesión.</p>
+            <div class="library">
+              <div>
+                <h3>Libros</h3>
+                <ul>
+                  <li><strong>The Rock Warrior's Way</strong> Arno Ilgner</li>
+                  <li><strong>Training for Climbing</strong> Eric Hörst</li>
+                  <li><strong>9 out of 10 Climbers Make the Same Mistakes</strong> Dave MacLeod</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Películas</h3>
+                <ul>
+                  <li><strong>The Dawn Wall</strong> 2017</li>
+                  <li><strong>Valley Uprising</strong> 2014</li>
+                  <li><strong>Free Solo</strong> 2018</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Podcasts</h3>
+                <ul>
+                  <li><strong>The Nugget</strong> Conversaciones con escaladores/as</li>
+                  <li><strong>The Enormocast</strong> Historias de escalada</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="newsletter" aria-labelledby="newsletter-title">
+        <div class="wrap newsletter-grid">
+          <div>
+            <p class="eyebrow">05 — Newsletter</p>
+            <h2 id="newsletter-title">Cartas desde la roca.</h2>
+            <p>Una vez al mes: salidas, clínicas, lecturas y lo que estamos aprendiendo.</p>
+          </div>
+          <form class="form" action="#" method="post">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required />
+            <button class="button" type="submit">Suscribirme</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p class="footer-brand"><img class="logotipo" src="media/logotipo-paper.svg" alt="LIKKEN" width="2467" height="716" />© 2026 · Habitar la roca</p>
+        <a href="https://www.instagram.com/likken.climb/" rel="noopener noreferrer">@likken.climb</a>
+      </div>
+    </footer>
+    <script>
+      document.querySelectorAll("video[data-autoplay]").forEach((video) => {
+        const button = document.querySelector(`[data-video-toggle="${video.id}"]`);
+        const setLabel = () => {
+          if (button) button.textContent = video.paused ? "Reproducir video" : "Pausar video";
+        };
+        video.addEventListener("play", setLabel);
+        video.addEventListener("pause", setLabel);
+        if (button) button.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(setLabel);
+        setLabel();
+      });
+    </script>
+    <script
+      src="vendor/web-mock-editor-2.5.1.js"
+      data-page="likken-mock-3"
+      data-exclude=".logo, .logotipo, .header-icons, .footer-brand, .whatsapp"
+    ></script>
+  </body>
+</html>

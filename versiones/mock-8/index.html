@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LIKKEN — Habitar la roca</title>
+    <link rel="icon" type="image/svg+xml" href="media/isotipo-accent.svg" />
+    <meta
+      name="description"
+      content="Proyecto de entrenamiento, viajes y experiencias de escalada pensado para acompañar a personas con intereses y objetivos diversos."
+    />
+    <meta property="og:title" content="LIKKEN — Habitar la roca" />
+    <meta property="og:description" content="Entrenamiento, viajes y comunidad de escalada." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  <style data-lk-theme>
+*, *::before, *::after { font-family: "Courier New", Courier, Menlo, monospace !important; }
+.wme-font, label[for="title-font"], label[for="text-font"], #title-font, #text-font { display: none !important; }
+</style><script data-lk-theme>
+(() => {
+  const native = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "font");
+  Object.defineProperty(CanvasRenderingContext2D.prototype, "font", {
+    ...native,
+    set(value) {
+      native.set.call(this, String(value).replace(/(d(?:px|pt|em|rem))(/S+)?s.*$/, '$1$2 "Courier New", Courier, Menlo, monospace'));
+    },
+  });
+})();
+</script></head>
+  <body>
+    <header class="site-header">
+      <nav class="header-nav" aria-label="Principal">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+          <span class="burger" aria-hidden="true"></span>
+        </button>
+        <ul class="nav" id="menu">
+          <li><a href="entrenamiento.html">Entrenamiento</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <a class="logo" href="index.html" aria-label="LIKKEN, ir al inicio">
+        <img class="logotipo" src="media/logotipo-paper.svg" alt="LIKKEN" width="2467" height="716" />
+      </a>
+      <div class="header-icons">
+        <a href="#contacto" aria-label="Mi cuenta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+        </a>
+        <a href="shop.html" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 5 5" /></svg>
+        </a>
+        <a href="shop.html" aria-label="Carrito, 0 productos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <video class="hero-media film" id="hero-video" muted loop playsinline preload="metadata" poster="media/pines-poster.webp" data-autoplay>
+          <source src="media/pines-portrait.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)" />
+          <source src="media/pines-1080.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-shade"></div>
+        <div class="hero-body">
+          <h1 id="hero-title" class="visually-hidden">LIKKEN — Habitar la roca</h1>
+        </div>
+        <button class="video-toggle" type="button" data-video-toggle="hero-video">Pausar video</button>
+      </section>
+
+      <section class="statement" id="explorar" aria-label="Qué es LIKKEN">
+        <p>
+          Escalar no es solamente ascender.<br />
+          Es una forma de habitar el mundo.
+        </p>
+        <a class="text-link" href="blog.html">Nuestra historia</a>
+      </section>
+
+      <section class="tiles" aria-label="Qué ofrece LIKKEN">
+        <a class="tile" href="entrenamiento.html">
+          <img class="film" src="media/belay-trees-800.webp" srcset="media/belay-trees-800.webp 800w, media/belay-trees-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" alt="Escalador asegurando a su compañero en la pared" loading="lazy" decoding="async" />
+          <span>Entrenamiento</span>
+        </a>
+        <a class="tile" href="blog.html">
+          <img class="film" src="media/van-800.webp" srcset="media/van-800.webp 800w, media/van-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" alt="Personas con crashpads junto a una camioneta" loading="lazy" decoding="async" />
+          <span>Viajes y experiencias</span>
+        </a>
+        <a class="tile" href="blog.html">
+          <img class="film" src="media/crag-group-800.webp" srcset="media/crag-group-800.webp 800w, media/crag-group-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" alt="Grupo de escaladores/as al pie de la pared" loading="lazy" decoding="async" />
+          <span>Comunidad</span>
+        </a>
+      </section>
+
+      <section class="band" aria-labelledby="band-title">
+        <img class="band-media film" src="media/boulder-spot-800.webp" srcset="media/boulder-spot-800.webp 800w, media/boulder-spot-1600.webp 1600w" sizes="100vw" alt="Boulder en la montaña con compañeros/as haciendo spot" loading="lazy" decoding="async" />
+        <div class="band-body">
+          <h2 id="band-title">Próximas salidas</h2>
+          <a class="button" href="https://wa.me/?text=Hola%20LIKKEN%2C%20quiero%20sumarme%20a%20una%20salida" rel="noopener noreferrer">Quiero sumarme</a>
+        </div>
+      </section>
+
+      <section class="newsletter" id="contacto" aria-labelledby="newsletter-title">
+        <h2 id="newsletter-title">Sumate a la comunidad</h2>
+        <form class="field" action="#" method="post">
+          <label class="visually-hidden" for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required />
+          <button type="submit">Suscribirme</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <ul>
+        <li><a href="entrenamiento.html">Entrenamiento</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="https://www.instagram.com/likken.climb/" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+      <p>© 2026 LIKKEN · Habitar la roca</p>
+    </footer>
+
+    <script>
+      const header = document.querySelector(".site-header");
+      const toggle = document.querySelector(".menu-toggle");
+
+      toggle.addEventListener("click", () => {
+        const open = header.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      });
+
+      document.querySelectorAll("video[data-autoplay]").forEach((video) => {
+        const button = document.querySelector(`[data-video-toggle="${video.id}"]`);
+        const setLabel = () => {
+          button.textContent = video.paused ? "Reproducir video" : "Pausar video";
+        };
+        video.addEventListener("play", setLabel);
+        video.addEventListener("pause", setLabel);
+        button.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(setLabel);
+        setLabel();
+      });
+    </script>
+    <script
+      src="vendor/web-mock-editor-2.5.1.js"
+      data-page="likken-mock-8"
+      data-exclude=".logo, .logotipo, .header-icons, .footer-brand, .whatsapp"
+    ></script>
+  </body>
+</html>

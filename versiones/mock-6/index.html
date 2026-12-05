@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LIKKEN — Indumentaria y accesorios de escalada</title>
+    <link rel="icon" type="image/svg+xml" href="media/isotipo-accent.svg" />
+    <meta
+      name="description"
+      content="Indumentaria y accesorios LIKKEN, pensados para quienes habitan la roca."
+    />
+    <meta property="og:title" content="LIKKEN — Shop" />
+    <meta property="og:description" content="Indumentaria y accesorios para habitar la roca." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@300;400;700&family=Roboto+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  <style data-lk-theme>
+*, *::before, *::after { font-family: "Courier New", Courier, Menlo, monospace !important; }
+.wme-font, label[for="title-font"], label[for="text-font"], #title-font, #text-font { display: none !important; }
+</style><script data-lk-theme>
+(() => {
+  const native = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "font");
+  Object.defineProperty(CanvasRenderingContext2D.prototype, "font", {
+    ...native,
+    set(value) {
+      native.set.call(this, String(value).replace(/(d(?:px|pt|em|rem))(/S+)?s.*$/, '$1$2 "Courier New", Courier, Menlo, monospace'));
+    },
+  });
+})();
+</script></head>
+  <body>
+    <p class="announcement">Envíos a todo el país · Cambios sin costo</p>
+
+    <header class="site-header">
+      <div class="wrap header-main">
+        <nav class="header-nav" aria-label="Principal">
+          <ul class="nav">
+            <li><a href="entrenamiento.html">Entrenamiento</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+        <a class="logo" href="index.html" aria-label="LIKKEN, ir al inicio"><img class="logotipo" src="media/logotipo-ink.svg" alt="LIKKEN" width="2467" height="716" /></a>
+        <div class="header-tools">
+          <a href="#novedades">Buscar</a>
+          <a href="#novedades">Carrito (0)</a>
+        </div>
+      </div>
+      <nav class="categories" aria-label="Categorías">
+        <ul>
+          <li><a href="#novedades">Novedades</a></li>
+          <li><a href="#categorias">Remeras</a></li>
+          <li><a href="#categorias">Buzos</a></li>
+          <li><a href="#categorias">Pantalones</a></li>
+          <li><a href="#categorias">Accesorios</a></li>
+          <li><a href="#journal">Journal</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="campaign" aria-labelledby="campaign-title">
+        <video class="media-fill" id="campaign-video" muted loop playsinline preload="metadata" poster="media/boulder-lake-poster.webp" data-autoplay>
+          <source src="media/boulder-lake.mp4" type="video/mp4" />
+        </video>
+        <div class="shade"></div>
+        <button class="video-toggle" type="button" data-video-toggle="campaign-video">Pausar video</button>
+        <div class="wrap campaign-body">
+          <p class="eyebrow">Colección Roca · Otoño 2026</p>
+          <h1 id="campaign-title">Hecho para habitar la roca</h1>
+          <a class="button" href="#novedades">Ver colección</a>
+        </div>
+      </section>
+
+      <section class="section" id="novedades" aria-labelledby="novedades-title">
+        <div class="wrap section-head">
+          <h2 id="novedades-title">Novedades</h2>
+          <div class="carousel-controls">
+            <button class="arrow" type="button" data-direction="-1" aria-label="Anterior">←</button>
+            <button class="arrow" type="button" data-direction="1" aria-label="Siguiente">→</button>
+          </div>
+        </div>
+        <ul class="carousel" id="carousel" aria-label="Productos nuevos"></ul>
+      </section>
+
+      <section class="section section--tight" id="categorias" aria-labelledby="categorias-title">
+        <div class="wrap">
+          <h2 class="visually-hidden" id="categorias-title">Categorías</h2>
+          <ul class="categories-grid">
+            <li><a class="category category--ink" href="shop.html"><img class="media-fill" src="media/boulder-spot-800.webp" srcset="media/boulder-spot-800.webp 800w, media/boulder-spot-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Boulder en la montaña con compañeros/as" loading="lazy" decoding="async" /><div class="shade"></div><span>Remeras</span><span aria-hidden="true">→</span></a></li>
+            <li><a class="category category--accent" href="shop.html"><img class="media-fill" src="media/crashpad-ridge-800.webp" srcset="media/crashpad-ridge-800.webp 800w, media/crashpad-ridge-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Persona cargando un crashpad por la montaña" loading="lazy" decoding="async" /><div class="shade"></div><span>Buzos</span><span aria-hidden="true">→</span></a></li>
+            <li><a class="category category--moss" href="shop.html"><img class="media-fill" src="media/slab-sky-800.webp" srcset="media/slab-sky-800.webp 800w, media/slab-sky-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Escalador en una placa contra el cielo" loading="lazy" decoding="async" /><div class="shade"></div><span>Pantalones</span><span aria-hidden="true">→</span></a></li>
+            <li><a class="category category--paper" href="shop.html"><img class="media-fill" src="media/belay-ropes-800.webp" srcset="media/belay-ropes-800.webp 800w, media/belay-ropes-1600.webp 1600w" sizes="(min-width: 48rem) 25vw, 50vw" alt="Cuerdas y material de escalada" loading="lazy" decoding="async" /><div class="shade"></div><span>Accesorios</span><span aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="story" aria-labelledby="story-title">
+        <div class="wrap story-grid">
+          <img class="story-photo" src="media/crag-group-800.webp" srcset="media/crag-group-800.webp 800w, media/crag-group-1600.webp 1600w" sizes="(min-width: 48rem) 50vw, 100vw" alt="Grupo de escaladores/as al pie de la pared" loading="lazy" decoding="async" />
+          <div>
+            <p class="eyebrow">Nuestra historia</p>
+            <h2 id="story-title">Vínculo antes que conquista</h2>
+            <p>
+              La identidad toma como inspiración la geología, los líquenes y las
+              formas orgánicas que habitan la roca. En lugar de velocidad, propone
+              tiempo; en lugar de competencia, comunidad.
+            </p>
+            <a class="link" href="blog.html">Conocé LIKKEN →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="journal" aria-labelledby="journal-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="journal-title">Journal</h2>
+            <a class="link" href="blog.html">Ver todo →</a>
+          </div>
+          <ul class="journal">
+            <li>
+              <a href="blog.html">
+                <img class="journal-art" src="media/canyon-800.webp" srcset="media/canyon-800.webp 800w, media/canyon-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" alt="Paredes de roca en un cañón" loading="lazy" decoding="async" />
+                <p class="journal-meta">Reflexión</p>
+                <h3>Aprender a leer la roca</h3>
+              </a>
+            </li>
+            <li>
+              <a href="blog.html">
+                <img class="journal-art" src="media/road-800.webp" srcset="media/road-800.webp 800w, media/road-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" alt="Ruta hacia la montaña" loading="lazy" decoding="async" />
+                <p class="journal-meta">Viajes</p>
+                <h3>Cientos de kilómetros para un solo intento</h3>
+              </a>
+            </li>
+            <li>
+              <a href="blog.html">
+                <img class="journal-art" src="media/sunset-rocks-800.webp" srcset="media/sunset-rocks-800.webp 800w, media/sunset-rocks-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" alt="Atardecer sobre agujas de roca" loading="lazy" decoding="async" />
+                <p class="journal-meta">Proceso</p>
+                <h3>Descansar también es entrenar</h3>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="perks" aria-label="Beneficios">
+        <ul class="wrap">
+          <li><strong>Envíos</strong><span>A todo el país</span></li>
+          <li><strong>Cambios</strong><span>Sin costo, 30 días</span></li>
+          <li><strong>Cuotas</strong><span>Con todas las tarjetas</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <form class="footer-news" action="#" method="post">
+            <h2>Sumate a la comunidad</h2>
+            <p>Novedades, lanzamientos y próximas salidas.</p>
+            <label class="visually-hidden" for="email">Correo electrónico</label>
+            <div class="field">
+              <input id="email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required />
+              <button type="submit">Enviar</button>
+            </div>
+          </form>
+          <div class="footer-col">
+            <h3>Shop</h3>
+            <ul>
+              <li><a href="shop.html">Remeras</a></li>
+              <li><a href="shop.html">Buzos</a></li>
+              <li><a href="shop.html">Pantalones</a></li>
+              <li><a href="shop.html">Accesorios</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>LIKKEN</h3>
+            <ul>
+              <li><a href="entrenamiento.html">Entrenamiento</a></li>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="https://www.instagram.com/likken.climb/" rel="noopener noreferrer">Instagram</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Ayuda</h3>
+            <ul>
+              <li><a href="index.html">Envíos</a></li>
+              <li><a href="index.html">Cambios</a></li>
+              <li><a href="index.html">Contacto</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="footer-note footer-brand"><img class="logotipo" src="media/logotipo-paper.svg" alt="LIKKEN" width="2467" height="716" />© 2026 · Productos, precios y beneficios de ejemplo.</p>
+      </div>
+    </footer>
+
+    <script>
+      const HERO_OFFSET_PROPERTY = "--hero-offset";
+      const firstSection = document.querySelector(".campaign");
+      const setHeroOffset = () =>
+        document.documentElement.style.setProperty(HERO_OFFSET_PROPERTY, `${firstSection.getBoundingClientRect().top + window.scrollY}px`);
+      setHeroOffset();
+      window.addEventListener("resize", setHeroOffset);
+      document.fonts.ready.then(setHeroOffset);
+
+      const COLORS = {
+        granito: { name: "Granito", hex: "#2d2d2d" },
+        crema: { name: "Crema", hex: "#ffffff" },
+        oxido: { name: "Óxido", hex: "#898989" },
+        liquen: { name: "Líquen", hex: "#535353" },
+      };
+
+      const products = [
+        { name: "Remera Habitar", price: "$ 00.000", photo: "boulder-yellow", alt: "Escalador en un bloque de granito", colors: ["crema", "granito", "oxido"], badge: "Nuevo" },
+        { name: "Buzo Topografía", price: "$ 00.000", photo: "crashpad-forest", alt: "Caminata con crashpad por el bosque", colors: ["granito", "liquen"] },
+        { name: "Pantalón de escalada", price: "$ 00.000", photo: "overhang", alt: "Escaladora en un desplome", colors: ["liquen", "granito"], badge: "Nuevo" },
+        { name: "Chalk bag Líquen", price: "$ 00.000", photo: "belay-trees", alt: "Escalador asegurando en la pared", colors: ["oxido", "crema"] },
+        { name: "Gorra Roca", price: "$ 00.000", photo: "boulder-view", alt: "Bloque de granito con vista a un lago", colors: ["granito", "crema"] },
+        { name: "Cepillo de tomas", price: "$ 00.000", photo: "cave-boulder", alt: "Boulder en una cueva con crashpads", colors: ["crema"] },
+      ];
+
+      const carousel = document.getElementById("carousel");
+      carousel.innerHTML = products
+        .map(
+          (product) => `
+          <li>
+            <a class="product" href="shop.html">
+              <div class="product-art">
+                <img class="media-fill" src="media/${product.photo}-800.webp" alt="${product.alt}" loading="lazy" decoding="async" />
+                ${product.badge ? `<span class="badge">${product.badge}</span>` : ""}
+              </div>
+              <h3>${product.name}</h3>
+              <p class="price">${product.price}</p>
+              <ul class="swatches" aria-label="Colores">
+                ${product.colors
+                  .map((key) => `<li style="--swatch:${COLORS[key].hex}" title="${COLORS[key].name}"><span class="visually-hidden">${COLORS[key].name}</span></li>`)
+                  .join("")}
+              </ul>
+            </a>
+          </li>`,
+        )
+        .join("");
+
+      document.querySelectorAll(".arrow").forEach((button) =>
+        button.addEventListener("click", () => {
+          const step = carousel.querySelector("li").offsetWidth;
+          carousel.scrollBy({ left: step * Number(button.dataset.direction), behavior: "smooth" });
+        }),
+      );
+    </script>
+    <script>
+      document.querySelectorAll("video[data-autoplay]").forEach((video) => {
+        const button = document.querySelector(`[data-video-toggle="${video.id}"]`);
+        const setLabel = () => {
+          if (button) button.textContent = video.paused ? "Reproducir video" : "Pausar video";
+        };
+        video.addEventListener("play", setLabel);
+        video.addEventListener("pause", setLabel);
+        if (button) button.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(setLabel);
+        setLabel();
+      });
+    </script>
+    <script
+      src="vendor/web-mock-editor-2.5.1.js"
+      data-page="likken-mock-6"
+      data-exclude=".logo, .logotipo, .header-icons, .footer-brand, .whatsapp"
+    ></script>
+  </body>
+</html>
